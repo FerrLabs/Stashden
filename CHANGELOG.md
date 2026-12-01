@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.7] - 2026-12-01
+
+### Bug Fixes
+
+- fix(deps): update rust crate tray-icon to 0.27 (#505)
+
 ## [0.62.6] - 2026-11-29
 
 ### Bug Fixes
