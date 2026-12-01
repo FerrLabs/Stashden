@@ -1,4 +1,5 @@
 use futures::channel::mpsc::{UnboundedReceiver, unbounded};
+use std::sync::Arc;
 use tray_icon::menu::{Menu, MenuEvent, MenuItem};
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
@@ -35,11 +36,11 @@ pub fn install() -> Result<Tray, String> {
 
     let (sender, asked) = unbounded();
     let from_menu = sender.clone();
-    MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+    MenuEvent::set_event_handler(Some(Arc::new(move |event: MenuEvent| {
         if let Some(asked) = menu_choice(event.id.as_ref()) {
             let _ = from_menu.unbounded_send(asked);
         }
-    }));
+    })));
     TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
         if let TrayIconEvent::Click {
             button: MouseButton::Left,
