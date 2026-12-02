@@ -14,7 +14,7 @@
     <div class="state">
       <p>{{ t('share.panel.linksFailed') }}</p>
       <p class="detail">{{ error }}</p>
-      <button type="button" (click)="links.reload()">{{ t('common.tryAgain') }}</button>
+      <button type="button" class="ghost" (click)="links.reload()">{{ t('common.tryAgain') }}</button>
     </div>
   } @else if ((links.value() ?? []).length === 0) {
     <p class="state">{{ t('share.panel.noLinks') }}</p>
@@ -47,7 +47,7 @@
       <div class="state">
         <p>{{ t('share.panel.accountsFailed') }}</p>
         <p class="detail">{{ error }}</p>
-        <button type="button" (click)="grants.reload()">{{ t('common.tryAgain') }}</button>
+        <button type="button" class="ghost" (click)="grants.reload()">{{ t('common.tryAgain') }}</button>
       </div>
     } @else if ((grants.value() ?? []).length === 0) {
       <p class="state">{{ t('share.panel.noAccounts') }}</p>

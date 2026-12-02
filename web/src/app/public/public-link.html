@@ -46,7 +46,7 @@
           {{ t('common.download') }}
         </button>
       } @else {
-        <button type="button" [disabled]="busy()" (click)="saveFolder()">
+        <button type="button" class="ghost" [disabled]="busy()" (click)="saveFolder()">
           {{ t('public.folderZip') }}
         </button>
 
