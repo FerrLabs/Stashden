@@ -25,8 +25,11 @@ export class Localisation {
 
   readonly locale = computed(() => localeOf(this.url()));
   readonly content = computed(() => CONTENT[this.locale()]);
+  readonly alternateLocale = computed<Locale>(() =>
+    this.locale() === 'fr' ? 'en' : 'fr',
+  );
   readonly alternateUrl = computed(() =>
-    withLocale(this.alternate(), withoutLocale(this.url())),
+    withLocale(this.alternateLocale(), withoutLocale(this.url())),
   );
 
   constructor() {
@@ -43,9 +46,5 @@ export class Localisation {
   describe(documentTitle: string, description: string): void {
     this.title.setTitle(documentTitle);
     this.meta.updateTag({ name: 'description', content: description });
-  }
-
-  private alternate(): Locale {
-    return this.locale() === 'fr' ? 'en' : 'fr';
   }
 }

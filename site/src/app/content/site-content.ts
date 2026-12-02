@@ -15,10 +15,16 @@ export type TableContent = {
 
 export type Chrome = {
   skipToContent: string;
-  nav: { overview: string; install: string; api: string };
+  nav: { label: string; overview: string; install: string; api: string };
   languageName: string;
   languageSwitch: string;
-  footer: { tagline: string; licence: string; source: string; parent: string };
+  footer: {
+    tagline: string;
+    linksLabel: string;
+    licence: string;
+    source: string;
+    parent: string;
+  };
 };
 
 export type HomeContent = {

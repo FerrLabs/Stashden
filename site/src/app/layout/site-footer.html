@@ -2,7 +2,7 @@
   <div class="inner">
     <p class="tagline">{{ footer().tagline }}</p>
 
-    <nav>
+    <nav [attr.aria-label]="footer().linksLabel">
       <a [href]="sourceUrl" rel="noreferrer">{{ footer().source }}</a>
       <a [href]="licenceUrl" rel="noreferrer">{{ footer().licence }}</a>
       <a href="https://ferrlabs.com" rel="noreferrer">{{ footer().parent }}</a>

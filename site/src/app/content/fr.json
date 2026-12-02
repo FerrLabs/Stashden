@@ -2,6 +2,7 @@
   "chrome": {
     "skipToContent": "Aller au contenu",
     "nav": {
+      "label": "Principale",
       "overview": "Présentation",
       "install": "Installation",
       "api": "API"
@@ -10,6 +11,7 @@
     "languageSwitch": "Read in English",
     "footer": {
       "tagline": "Stockage de fichiers auto-hébergé, écrit en Rust.",
+      "linksLabel": "Liens du projet",
       "licence": "AGPL-3.0",
       "source": "Sources",
       "parent": "Un projet FerrLabs"
