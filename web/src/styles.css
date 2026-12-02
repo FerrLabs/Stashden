@@ -97,7 +97,7 @@ button.primary:hover:not(:disabled) {
   background: var(--accent-ink-hover);
 }
 
-button.ghost:hover {
+button.ghost:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent-ink);
 }

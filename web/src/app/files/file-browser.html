@@ -111,7 +111,7 @@
     <div class="state">
       <p>{{ t('files.loadFailed') }}</p>
       <p class="detail">{{ error }}</p>
-      <button type="button" (click)="listing.reload()">{{ t('common.tryAgain') }}</button>
+      <button type="button" class="ghost" (click)="listing.reload()">{{ t('common.tryAgain') }}</button>
     </div>
   } @else if (nodes().length === 0) {
     <div class="state">

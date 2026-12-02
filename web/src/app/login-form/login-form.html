@@ -16,7 +16,9 @@
   @if (methods()?.oidc) {
     <button
       type="button"
+      class="provider"
       [class.primary]="methods()?.password === false"
+      [class.ghost]="methods()?.password !== false"
       [disabled]="busy()"
       (click)="chooseProvider()"
     >

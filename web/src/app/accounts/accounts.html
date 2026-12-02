@@ -18,7 +18,7 @@
     <div class="state">
       <p>{{ t('accounts.loadFailed') }}</p>
       <p class="detail">{{ error }}</p>
-      <button type="button" (click)="accounts.reload()">{{ t('common.tryAgain') }}</button>
+      <button type="button" class="ghost" (click)="accounts.reload()">{{ t('common.tryAgain') }}</button>
     </div>
   } @else if (accounts.isLoading() || accounts.value() === undefined) {
     <p class="state" aria-busy="true">{{ t('accounts.loading') }}</p>
