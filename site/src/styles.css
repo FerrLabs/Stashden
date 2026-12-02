@@ -17,6 +17,7 @@
   --rule: #dfe5ec;
   --rule-soft: #eaeff4;
   --accent: #0369a1;
+  --accent-hover: #075985;
   --accent-ink: #0369a1;
   --accent-wash: #f0f8fd;
   --accent-rule: #bfe2f5;
@@ -34,6 +35,7 @@
     --rule: #1e2b40;
     --rule-soft: #17233a;
     --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
     --accent-ink: #7dd3fc;
     --accent-wash: #0d1a2b;
     --accent-rule: #14384f;
@@ -43,10 +45,6 @@
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -91,8 +89,9 @@ a {
 }
 
 .button.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
   color: var(--accent-contrast);
-  filter: brightness(1.06);
 }
 
 .doc {
