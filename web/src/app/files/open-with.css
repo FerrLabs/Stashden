@@ -10,9 +10,9 @@
   padding: 0.25rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--surface-menu);
   color: var(--ink);
-  box-shadow: 0 8px 24px rgb(8 15 26 / 25%);
+  box-shadow: var(--shadow-menu);
 }
 
 [role='menu']:popover-open {
