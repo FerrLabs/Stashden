@@ -2,23 +2,34 @@
   <div class="bar">
     <a class="wordmark" [routerLink]="localisation.link('/')">Stashden</a>
 
-    <nav [attr.aria-label]="chrome().nav.overview">
+    <nav [attr.aria-label]="chrome().nav.label">
       <a
         [routerLink]="localisation.link('/')"
         routerLinkActive="current"
+        ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: true }"
         >{{ chrome().nav.overview }}</a
       >
-      <a [routerLink]="localisation.link('/install')" routerLinkActive="current">{{
-        chrome().nav.install
-      }}</a>
-      <a [routerLink]="localisation.link('/api')" routerLinkActive="current">{{
-        chrome().nav.api
-      }}</a>
+      <a
+        [routerLink]="localisation.link('/install')"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        >{{ chrome().nav.install }}</a
+      >
+      <a
+        [routerLink]="localisation.link('/api')"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        >{{ chrome().nav.api }}</a
+      >
     </nav>
 
-    <a class="language" [routerLink]="localisation.alternateUrl()">{{
-      chrome().languageSwitch
-    }}</a>
+    <a
+      class="language"
+      [routerLink]="localisation.alternateUrl()"
+      [attr.lang]="localisation.alternateLocale()"
+      [attr.hreflang]="localisation.alternateLocale()"
+      >{{ chrome().languageSwitch }}</a
+    >
   </div>
 </header>

@@ -2,6 +2,7 @@
   "chrome": {
     "skipToContent": "Skip to content",
     "nav": {
+      "label": "Main",
       "overview": "Overview",
       "install": "Install",
       "api": "API"
@@ -10,6 +11,7 @@
     "languageSwitch": "Lire en français",
     "footer": {
       "tagline": "Self-hosted file storage in Rust.",
+      "linksLabel": "Project links",
       "licence": "AGPL-3.0",
       "source": "Source",
       "parent": "A FerrLabs project"
