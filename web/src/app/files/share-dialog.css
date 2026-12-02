@@ -8,7 +8,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(8 15 26 / 55%);
+  background: var(--scrim);
 }
 
 h2 {
@@ -41,7 +41,7 @@ input {
 .link input {
   flex: 1;
   min-width: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.85rem;
 }
 
