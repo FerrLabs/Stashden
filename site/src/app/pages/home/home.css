@@ -51,7 +51,7 @@ h1 {
 .columns {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   margin-top: 2.5rem;
 }
 
@@ -103,7 +103,7 @@ h1 {
 .grid {
   display: grid;
   gap: 2rem 3rem;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   margin-top: 2.5rem;
 }
 
