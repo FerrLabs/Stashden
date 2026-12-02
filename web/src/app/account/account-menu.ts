@@ -13,10 +13,11 @@ import { Session, describeRole } from '../account';
 import { t } from '../i18n/language';
 import { PLATFORM } from '../platform';
 import { LanguagePicker } from '../shared/language-picker';
+import { Icon } from '../shared/icon';
 
 @Component({
   selector: 'rx-account-menu',
-  imports: [LanguagePicker],
+  imports: [Icon, LanguagePicker],
   templateUrl: './account-menu.html',
   styleUrl: './account-menu.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

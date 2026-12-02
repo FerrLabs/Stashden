@@ -4,15 +4,7 @@
     <span class="meta">{{ size(node().size) }}</span>
     <button type="button" class="ghost" (click)="downloaded.emit()">{{ t('common.download') }}</button>
     <button type="button" class="ghost" [attr.aria-label]="t('files.preview.close')" (click)="close()">
-      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-        <path
-          d="M5 5l10 10M15 5L5 15"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-        />
-      </svg>
+      <rx-icon name="close" [size]="16" />
     </button>
   </header>
 

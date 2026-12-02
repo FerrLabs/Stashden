@@ -1,0 +1,21 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.filled {
+  fill: currentColor;
+  stroke: none;
+}

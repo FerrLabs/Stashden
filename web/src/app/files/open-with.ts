@@ -10,9 +10,11 @@ import {
 } from '@angular/core';
 import { t } from '../i18n/language';
 import type { Way } from './openers';
+import { Icon } from '../shared/icon';
 
 @Component({
   selector: 'rx-open-with',
+  imports: [Icon],
   templateUrl: './open-with.html',
   styleUrl: './open-with.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

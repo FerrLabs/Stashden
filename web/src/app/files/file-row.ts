@@ -16,10 +16,11 @@ import { waysToOpen, openerFor, type Way } from './openers';
 import type { Step } from './selection';
 
 let nextRow = 0;
+import { Icon } from '../shared/icon';
 
 @Component({
   selector: 'tr[rx-file-row]',
-  imports: [OpenWith],
+  imports: [Icon, OpenWith],
   templateUrl: './file-row.html',
   styleUrl: './file-row.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
