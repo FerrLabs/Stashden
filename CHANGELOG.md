@@ -4,6 +4,14 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.9] - 2026-12-02
+
+### Bug Fixes
+
+- fix(site): bring light-theme accent text to AA and fix nav semantics (#603)
+- fix(site): remove horizontal scroll at 320px and keep table descriptions readable on phones (#602)
+- fix(site): render inline code in copy instead of literal backticks (#601)
+
 ## [0.62.8] - 2026-12-01
 
 ### Bug Fixes

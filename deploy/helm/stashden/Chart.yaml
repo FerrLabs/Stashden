@@ -2,8 +2,8 @@ apiVersion: v2
 name: stashden
 description: Stashden API, the server behind the web app, the desktop shell and folder sync
 type: application
-version: 0.62.8
-appVersion: "0.62.8"
+version: 0.62.9
+appVersion: "0.62.9"
 home: https://github.com/FerrLabs/Stashden
 sources:
   - https://github.com/FerrLabs/Stashden
