@@ -109,3 +109,12 @@ jobs:
           curl --fail --silent http://localhost:3001/ | grep -q '<rx-root>'
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3001/v1/nonsense)" = 404
           docker compose -f deploy/docker-compose.yml down -v
+
+  all-passed:
+    name: All passed
+    if: always()
+    needs: [build, kani, web, chart, compose]
+    permissions: {}
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    with:
+      needs: ${{ toJSON(needs) }}
