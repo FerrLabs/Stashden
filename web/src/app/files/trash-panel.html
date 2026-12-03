@@ -27,7 +27,7 @@
     <div class="state">
       <p>{{ t('trash.loadFailed') }}</p>
       <p class="detail">{{ error }}</p>
-      <button type="button" (click)="trashed.reload()">{{ t('common.tryAgain') }}</button>
+      <button type="button" class="ghost" (click)="trashed.reload()">{{ t('common.tryAgain') }}</button>
     </div>
   } @else if ((trashed.value() ?? []).length === 0) {
     <p class="state">{{ t('trash.isEmpty') }}</p>

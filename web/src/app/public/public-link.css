@@ -50,7 +50,8 @@ h1 {
   font: inherit;
 }
 
-.gate button {
+.gate button,
+.shared > button {
   justify-self: start;
 }
 
