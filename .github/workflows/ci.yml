@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -110,11 +111,19 @@ jobs:
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3001/v1/nonsense)" = 404
           docker compose -f deploy/docker-compose.yml down -v
 
+  title:
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: read
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+
   all-passed:
     name: All passed
     if: always()
-    needs: [build, kani, web, chart, compose]
+    needs: [build, kani, web, chart, compose, title]
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
     with:
       needs: ${{ toJSON(needs) }}
+      must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
+      allow-skipped: ${{ github.event_name != 'pull_request' && 'title' || '' }}
