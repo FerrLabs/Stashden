@@ -45,8 +45,8 @@
   padding: 0.35rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: 0 10px 30px rgb(8 15 26 / 12%);
+  background: var(--surface-menu);
+  box-shadow: var(--shadow-menu);
 }
 
 .identity {
