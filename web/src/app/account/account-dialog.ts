@@ -4,6 +4,7 @@ import {
   Directive,
   ElementRef,
   inject,
+  type OnInit,
   output,
   signal,
   viewChild,
@@ -13,7 +14,7 @@ import { t } from '../i18n/language';
 import { PLATFORM } from '../platform';
 
 @Directive()
-export abstract class AccountDialog {
+export abstract class AccountDialog implements OnInit {
   protected readonly t = t;
   protected readonly platform = inject(PLATFORM);
   private readonly session = inject(Session);
@@ -32,6 +33,9 @@ export abstract class AccountDialog {
 
   constructor() {
     afterNextRender(() => this.dialog().nativeElement.showModal());
+  }
+
+  ngOnInit(): void {
     void this.refresh();
   }
 

@@ -130,6 +130,14 @@
         folderName() === '' ? t('files.list.labelRoot') : t('files.list.label', { folder: folderName() })
       "
     >
+      <thead class="column-headers">
+        <tr>
+          <th scope="col">{{ t('files.column.name') }}</th>
+          <th scope="col">{{ t('files.column.size') }}</th>
+          <th scope="col">{{ t('files.column.modified') }}</th>
+          <th scope="col">{{ t('files.column.actions') }}</th>
+        </tr>
+      </thead>
       <tbody>
       @for (node of nodes(); track node.id) {
         <tr

@@ -28,6 +28,10 @@ export const files = {
 
   'files.list.label': 'Files in {folder}',
   'files.list.labelRoot': 'Files',
+  'files.column.name': 'Name',
+  'files.column.size': 'Size',
+  'files.column.modified': 'Modified',
+  'files.column.actions': 'Actions',
   'files.list.help': 'Enter opens. Right arrow reaches the actions.',
   'files.open': 'Open',
   'files.open.missing': 'There is no file named "{name}" in this folder.',
