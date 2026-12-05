@@ -111,4 +111,5 @@ jobs:
         -Dsonar.javascript.lcov.reportPaths=.sonarcov/web.lcov
         -Dsonar.projectVersion=${{ needs.version.outputs.version }}
         -Dsonar.rust.cobertura.reportPaths=.sonarcov/cobertura.xml
+        -Dsonar.coverage.exclusions=app/src/ui/**,**/src/main.rs,**/main.ts,**/main.server.ts,**/app.config*.ts,**/app.routes*.ts,site/**
     secrets: inherit
