@@ -228,6 +228,136 @@ mod tests {
     }
 
     #[test]
+    fn a_failure_is_described_with_every_cause_in_its_chain() {
+        let error = SyncError::Local {
+            action: "reading",
+            path: PathBuf::from("/folder/a.txt"),
+            source: std::io::Error::other("disk is gone"),
+        };
+        assert_eq!(describe(&error), "reading /folder/a.txt: disk is gone");
+
+        let listing = SyncError::Transport(Box::new(std::io::Error::other("offline")));
+        assert_eq!(describe(&listing), "listing the other side failed: offline");
+    }
+
+    #[test]
+    fn only_the_state_and_partial_names_are_ours() {
+        assert!(is_ours(Path::new("/folder/.stashden-sync.json")));
+        assert!(is_ours(Path::new("/folder/a.stashpart")));
+        assert!(!is_ours(Path::new("/folder/stashpart")));
+        assert!(!is_ours(Path::new("/folder/notes.txt")));
+        assert!(!is_ours(Path::new("/")));
+    }
+
+    struct Offline;
+
+    #[expect(
+        clippy::unused_async_trait_impl,
+        reason = "a fake that stands in for the network is clearer sharing the trait's own shape"
+    )]
+    impl Transport for Offline {
+        type Error = std::io::Error;
+
+        async fn snapshot(&self) -> Result<super::super::snapshot::Snapshot, Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+
+        async fn download_to(
+            &self,
+            _: &super::super::path::RelPath,
+            _: &Path,
+        ) -> Result<(), Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+
+        async fn upload_from(
+            &self,
+            _: &super::super::path::RelPath,
+            _: &Path,
+            _: &super::super::transport::Expect,
+        ) -> Result<(), Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+
+        async fn remove(&self, _: &super::super::path::RelPath) -> Result<(), Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+
+        async fn create_directory(
+            &self,
+            _: &super::super::path::RelPath,
+        ) -> Result<(), Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+
+        async fn held(&self) -> Result<super::super::held::Held, Self::Error> {
+            Err(std::io::Error::other("offline"))
+        }
+    }
+
+    async fn next_matching(
+        status: &mut broadcast::Receiver<Status>,
+        wanted: impl Fn(&Status) -> bool,
+    ) -> Status {
+        loop {
+            let update = tokio::time::timeout(Duration::from_secs(10), status.recv())
+                .await
+                .expect("a status arrives in time")
+                .expect("the channel stays open");
+            if wanted(&update) {
+                return update;
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn a_failing_sync_is_reported_as_failed_with_the_cause_and_the_watcher_keeps_running() {
+        let root =
+            std::env::temp_dir().join(format!("stashden-watch-offline-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).expect("root");
+        let account = super::super::account::Account::new(
+            "https://files.example.com",
+            uuid::Uuid::from_u128(1),
+        );
+        let engine = Engine::open(&root, Offline, &account).expect("engine");
+
+        let session = watch(engine, Debounce::default(), DEFAULT_POLL).expect("watching");
+        let mut status = session.subscribe();
+        let commands = session.commands();
+        commands.send(Command::SyncNow).await.expect("sent");
+
+        let failed = next_matching(&mut status, |s| matches!(s, Status::Failed { .. })).await;
+        assert_eq!(
+            failed,
+            Status::Failed {
+                reason: "listing the other side failed: offline".to_owned()
+            }
+        );
+
+        commands.send(Command::Pause).await.expect("sent");
+        commands.send(Command::SyncNow).await.expect("sent");
+        commands.send(Command::Resume).await.expect("sent");
+        let mut between = Vec::new();
+        loop {
+            let update = next_matching(&mut status, |_| true).await;
+            let resumed = update == Status::Idle;
+            between.push(update);
+            if resumed {
+                break;
+            }
+        }
+        assert_eq!(
+            between,
+            [Status::Paused, Status::Idle],
+            "a sync asked for while paused does not run"
+        );
+
+        session.stop().await;
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn an_event_touching_both_is_still_worth_a_run() {
         let mut both = event("/folder/.stashden-sync.json");
         both.paths.push(PathBuf::from("/folder/a.txt"));
