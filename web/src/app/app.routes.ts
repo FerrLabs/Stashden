@@ -5,7 +5,7 @@ import { FileBrowser } from './files/file-browser';
 import { FILES } from './folder';
 import { PublicLink } from './public/public-link';
 import { PasswordReset } from './reset/password-reset';
-import { RESET_PATH } from './reset/resets';
+import { RESET_PATH } from './reset/reset-path';
 
 export const routes: Routes = [
   { path: 's/:token', component: PublicLink },
