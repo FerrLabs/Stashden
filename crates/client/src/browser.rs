@@ -240,6 +240,108 @@ mod tests {
         assert!(session_in(&line, NONCE).is_none());
     }
 
+    #[test]
+    fn a_token_is_percent_decoded() {
+        let line = format!("GET /?token=a%2Bb%3D%3D&expires_in=60&nonce={NONCE} HTTP/1.1");
+        assert_eq!(session_in(&line, NONCE).expect("a session").token, "a+b==");
+    }
+
+    #[test]
+    fn a_missing_or_unreadable_lifetime_is_not_a_session() {
+        let without = format!("GET /?token=abc&nonce={NONCE} HTTP/1.1");
+        let words = format!("GET /?token=abc&expires_in=soon&nonce={NONCE} HTTP/1.1");
+        assert!(session_in(&without, NONCE).is_none());
+        assert!(session_in(&words, NONCE).is_none());
+    }
+
+    #[test]
+    fn a_missing_token_is_not_a_session() {
+        let line = format!("GET /?expires_in=60&nonce={NONCE} HTTP/1.1");
+        assert!(session_in(&line, NONCE).is_none());
+    }
+
+    #[test]
+    fn a_parameter_without_a_value_or_with_invalid_utf8_spoils_the_request() {
+        let bare = format!("GET /?token=abc&expires_in=60&nonce={NONCE}&flag HTTP/1.1");
+        let invalid = format!("GET /?token=%ff&expires_in=60&nonce={NONCE} HTTP/1.1");
+        assert!(session_in(&bare, NONCE).is_none());
+        assert!(session_in(&invalid, NONCE).is_none());
+    }
+
+    #[test]
+    fn the_nonce_must_arrive_under_its_own_name() {
+        let line = format!("GET /?token=abc&expires_in=60&state={NONCE} HTTP/1.1");
+        assert!(session_in(&line, NONCE).is_none());
+    }
+
+    #[test]
+    fn an_empty_request_line_is_not_a_session() {
+        assert!(session_in("", NONCE).is_none());
+        assert!(session_in("GET", NONCE).is_none());
+    }
+
+    #[tokio::test]
+    async fn the_address_points_the_web_app_at_the_loopback_listener_with_a_fresh_nonce() {
+        let first = Handoff::bind().await.expect("bound");
+        let second = Handoff::bind().await.expect("bound");
+        let port = first.listener.local_addr().expect("address").port();
+
+        let address = first.address("https://files.example.com").expect("address");
+        assert_eq!(
+            address,
+            format!(
+                "https://files.example.com/?loopback_port={port}&loopback_nonce={}",
+                first.nonce
+            )
+        );
+        assert_eq!(first.nonce.len(), 32);
+        assert!(first.nonce.chars().all(|c| c.is_ascii_hexdigit()));
+        assert_ne!(first.nonce, second.nonce);
+    }
+
+    async fn line_from(chunks: &[&[u8]]) -> Option<String> {
+        let listener = TcpListener::bind(("127.0.0.1", 0)).await.expect("bound");
+        let port = listener.local_addr().expect("address").port();
+        let pieces: Vec<Vec<u8>> = chunks.iter().map(|chunk| chunk.to_vec()).collect();
+        let writer = tokio::spawn(async move {
+            let mut client = TcpStream::connect(("127.0.0.1", port))
+                .await
+                .expect("connected");
+            for piece in pieces {
+                let _ = client.write_all(&piece).await;
+                let _ = client.flush().await;
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        });
+        let (mut stream, _) = listener.accept().await.expect("accepted");
+        let line = request_line(&mut stream).await;
+        writer.await.expect("joined");
+        line
+    }
+
+    #[tokio::test]
+    async fn the_request_line_is_read_even_when_it_arrives_in_pieces() {
+        let line = line_from(&[b"GET /?tok", b"en=abc HTTP/1.1\r", b"\nHost: x\r\n\r\n"]).await;
+        assert_eq!(line.as_deref(), Some("GET /?token=abc HTTP/1.1"));
+    }
+
+    #[tokio::test]
+    async fn a_connection_that_closes_before_a_full_line_yields_nothing() {
+        assert_eq!(line_from(&[b"GET /?tok"]).await, None);
+        assert_eq!(line_from(&[]).await, None);
+    }
+
+    #[tokio::test]
+    async fn a_line_that_is_not_utf8_yields_nothing() {
+        assert_eq!(line_from(&[b"GET /\xff\xfe HTTP/1.1\r\n"]).await, None);
+    }
+
+    #[tokio::test]
+    async fn an_endless_line_is_cut_off_at_the_request_limit() {
+        let flood = vec![b'a'; REQUEST_LIMIT + 2048];
+        assert_eq!(line_from(&[&flood]).await, None);
+    }
+
     #[tokio::test]
     async fn the_listener_waits_past_a_stray_request_for_the_real_one() {
         let handoff = Handoff::bind().await.expect("bound");

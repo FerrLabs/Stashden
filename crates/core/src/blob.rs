@@ -134,4 +134,41 @@ mod tests {
             Err(ParseHashError::WrongLength(8))
         ));
     }
+
+    #[test]
+    fn display_is_the_lowercase_hex_that_parses_back() {
+        let hash = BlobHash::from_bytes([0xAB; HASH_LEN]);
+        assert_eq!(hash.to_string(), "ab".repeat(HASH_LEN));
+        assert_eq!(hash.to_string().parse::<BlobHash>().expect("parses"), hash);
+        assert_eq!(hash.as_bytes(), &[0xAB; HASH_LEN]);
+    }
+
+    #[test]
+    fn a_slice_of_exactly_the_right_length_converts() {
+        let bytes = [3u8; HASH_LEN];
+        assert_eq!(
+            BlobHash::try_from(&bytes[..]).expect("converts"),
+            BlobHash::from_bytes(bytes)
+        );
+    }
+
+    #[test]
+    fn a_slice_one_byte_too_long_reports_its_length() {
+        assert!(matches!(
+            BlobHash::try_from(&[0u8; HASH_LEN + 1][..]),
+            Err(ParseHashError::WrongLength(len)) if len == HASH_LEN + 1
+        ));
+    }
+
+    #[test]
+    fn hex_of_the_wrong_length_reports_the_byte_count() {
+        assert!(matches!(
+            "ab".repeat(HASH_LEN + 1).parse::<BlobHash>(),
+            Err(ParseHashError::WrongLength(len)) if len == HASH_LEN + 1
+        ));
+        assert!(matches!(
+            "".parse::<BlobHash>(),
+            Err(ParseHashError::WrongLength(0))
+        ));
+    }
 }
