@@ -1,4 +1,5 @@
 import { t } from '../i18n/language';
+import { stemLength } from './stem';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -54,9 +55,4 @@ export class Prompt {
     this.dialog().nativeElement.close();
     this.dismissed.emit();
   }
-}
-
-function stemLength(name: string): number {
-  const dot = name.lastIndexOf('.');
-  return dot > 0 ? dot : name.length;
 }

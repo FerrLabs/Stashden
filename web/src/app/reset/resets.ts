@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { t } from '../i18n/language';
 
-export const RESET_PATH = 'reset-password';
-
 export class ResetRefused extends Error {}
 
 @Injectable({ providedIn: 'root' })

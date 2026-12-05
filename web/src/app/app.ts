@@ -17,13 +17,7 @@ import { failureText, signInFailure } from './failure';
 import { PLATFORM } from './platform';
 import { RequestFailed } from './request-failed';
 import { Prompt } from './shared/prompt';
-import { RESET_PATH } from './reset/resets';
-import { SHARE_PREFIX } from './share';
-
-const standsAlone = (url: string): boolean =>
-  url.startsWith(`${SHARE_PREFIX}/`) ||
-  url === `/${RESET_PATH}` ||
-  url.startsWith(`/${RESET_PATH}/`);
+import { standsAlone } from './stands-alone';
 
 @Component({
   selector: 'rx-root',
