@@ -9,7 +9,9 @@ COPY tsconfig.base.json ./
 COPY web web
 # Same origin as the API that serves it, so the image carries no deployment's URL.
 ARG STASHDEN_TELEMETRY_URL=""
-RUN pnpm --filter @stashden/web build --define STASHDEN_API_URL="''" --define STASHDEN_TELEMETRY_URL="'${STASHDEN_TELEMETRY_URL}'"
+RUN pnpm --filter @stashden/web build \
+    --define STASHDEN_API_URL="''" \
+    --define STASHDEN_TELEMETRY_URL="'${STASHDEN_TELEMETRY_URL}'"
 
 FROM rust:1.100-slim-bookworm AS builder
 WORKDIR /build
