@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.12] - 2026-12-05
+
+### Bug Fixes
+
+- fix(web): clear the three new Sonar violations (#625)
+
 ## [0.62.11] - 2026-12-05
 
 ### Bug Fixes
