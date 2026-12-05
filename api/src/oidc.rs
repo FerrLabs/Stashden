@@ -348,3 +348,6 @@ mod tests {
         assert!(without.email.is_none());
     }
 }
+
+#[cfg(test)]
+mod flow_tests;

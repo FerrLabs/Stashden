@@ -566,3 +566,6 @@ fn remote<E: ProvideErrorMetadata, R>(err: &SdkError<E, R>) -> StorageError {
         .unwrap_or("the object store refused the request");
     StorageError::Remote(detail.to_owned())
 }
+
+#[cfg(test)]
+mod tests;

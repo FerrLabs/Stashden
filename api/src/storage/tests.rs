@@ -1,3 +1,4 @@
+use super::fake_s3::FakeS3;
 use super::*;
 
 use std::time::SystemTime;
@@ -35,6 +36,7 @@ pub(super) struct S3Fixture {
     pub client: Client,
     pub bucket: String,
     pub prefix: String,
+    pub fake: Option<FakeS3>,
 }
 
 impl S3Fixture {
@@ -79,14 +81,28 @@ impl S3Fixture {
     }
 }
 
-/// A `MinIO` or Garage endpoint if one is configured, and nothing otherwise, so the suite runs
-/// unattended without an object store and covers both backends when there is one.
+/// A `MinIO` or Garage endpoint if one is configured, and an in-process fake object store
+/// otherwise, so the suite covers both backends unattended.
 pub(super) async fn s3_store() -> Option<S3Fixture> {
+    match std::env::var("S3_TEST_ENDPOINT")
+        .ok()
+        .filter(|e| !e.is_empty())
+    {
+        Some(endpoint) => Some(fixture_at(&endpoint, None).await),
+        None => Some(fake_store().await),
+    }
+}
+
+pub(super) async fn fake_store() -> S3Fixture {
+    let fake = FakeS3::start().await;
+    let endpoint = fake.endpoint.clone();
+    fixture_at(&endpoint, Some(fake)).await
+}
+
+async fn fixture_at(endpoint: &str, fake: Option<FakeS3>) -> S3Fixture {
+    use aws_sdk_s3::config::retry::RetryConfig;
     use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
 
-    let endpoint = std::env::var("S3_TEST_ENDPOINT")
-        .ok()
-        .filter(|e| !e.is_empty())?;
     let bucket = std::env::var("S3_TEST_BUCKET").unwrap_or_else(|_| "stashden-test".to_owned());
     let key = std::env::var("S3_TEST_ACCESS_KEY_ID").unwrap_or_else(|_| "minioadmin".to_owned());
     let secret =
@@ -96,8 +112,9 @@ pub(super) async fn s3_store() -> Option<S3Fixture> {
         .behavior_version(BehaviorVersion::latest())
         .region(Region::new("us-east-1"))
         .credentials_provider(Credentials::new(key, secret, None, None, "stashden-test"))
-        .endpoint_url(&endpoint)
+        .endpoint_url(endpoint)
         .force_path_style(true)
+        .retry_config(RetryConfig::disabled())
         .build();
 
     let client = Client::from_conf(config);
@@ -106,12 +123,13 @@ pub(super) async fn s3_store() -> Option<S3Fixture> {
     // Each test gets its own prefix, so they can run at once against one bucket and still say
     // what is and is not there.
     let prefix = format!("t{}", uuid::Uuid::now_v7().simple());
-    Some(S3Fixture {
+    S3Fixture {
         store: S3BlobStore::new(client.clone(), bucket.clone(), &prefix),
         client,
         bucket,
         prefix: format!("{prefix}/"),
-    })
+        fake,
+    }
 }
 
 /// A store pointed at an address nothing is listening on, so every request fails the way a network
