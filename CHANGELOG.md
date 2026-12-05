@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.10] - 2026-12-05
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/telemetry to ^0.6.4 (#620)
+
 ## [0.62.9] - 2026-12-02
 
 ### Bug Fixes
