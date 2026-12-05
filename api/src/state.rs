@@ -114,3 +114,6 @@ impl AppState {
         })
     }
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

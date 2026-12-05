@@ -2,6 +2,8 @@ pub mod local;
 pub mod s3;
 
 #[cfg(test)]
+pub(crate) mod fake_s3;
+#[cfg(test)]
 mod tests;
 
 use std::path::PathBuf;
