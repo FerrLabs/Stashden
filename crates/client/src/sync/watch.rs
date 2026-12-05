@@ -325,7 +325,6 @@ mod tests {
         let session = watch(engine, Debounce::default(), DEFAULT_POLL).expect("watching");
         let mut status = session.subscribe();
         let commands = session.commands();
-        commands.send(Command::SyncNow).await.expect("sent");
 
         let failed = next_matching(&mut status, |s| matches!(s, Status::Failed { .. })).await;
         assert_eq!(

@@ -15,7 +15,7 @@ async fn answering(reply: fn(&Request) -> Reply) -> (Server, Remote) {
     (server, remote)
 }
 
-fn calls(server: &Server) -> Vec<(String, String)> {
+pub(crate) fn calls(server: &Server) -> Vec<(String, String)> {
     server
         .requests()
         .into_iter()
@@ -23,7 +23,7 @@ fn calls(server: &Server) -> Vec<(String, String)> {
         .collect()
 }
 
-fn call(method: &str, target: &str) -> (String, String) {
+pub(crate) fn call(method: &str, target: &str) -> (String, String) {
     (method.to_owned(), target.to_owned())
 }
 

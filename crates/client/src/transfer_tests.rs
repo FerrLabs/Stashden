@@ -6,7 +6,7 @@ use stashden_core::grant::Access;
 
 use crate::fake::{Reply, Request, Server};
 use crate::remote::{Remote, RemoteError};
-use crate::remote_tests::NODE;
+use crate::remote_tests::{NODE, call, calls};
 use crate::sync::held::Held;
 use crate::sync::path::RelPath;
 use crate::sync::snapshot::Entry;
@@ -14,12 +14,28 @@ use crate::sync::transport::{Expect, Transport};
 
 const UPLOAD: &str = "00000000-0000-0000-0000-0000000000aa";
 
-fn scratch(name: &str) -> PathBuf {
+struct Scratch(PathBuf);
+
+impl std::ops::Deref for Scratch {
+    type Target = Path;
+
+    fn deref(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn scratch(name: &str) -> Scratch {
     let directory =
         std::env::temp_dir().join(format!("stashden-transfer-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&directory);
     std::fs::create_dir_all(&directory).expect("scratch directory");
-    directory
+    Scratch(directory)
 }
 
 fn node(name: &str, kind: &str, size: i64) -> String {
@@ -97,7 +113,8 @@ async fn an_upload_over_a_known_version_carries_its_etag_and_a_stale_one_is_repo
 async fn uploading_a_file_that_is_gone_is_an_io_error_naming_it_and_sends_nothing() {
     let server = Server::start(|_| Reply::json(200, NODE)).await;
     let remote = remote_to(&server);
-    let missing = scratch("missing").join("nope.txt");
+    let folder = scratch("missing");
+    let missing = folder.join("nope.txt");
 
     let error = remote.upload("a.txt", &missing).await.expect_err("error");
     assert!(matches!(&error, RemoteError::Io { path, .. } if *path == missing));
@@ -153,7 +170,8 @@ async fn download_writes_the_body_and_a_failed_one_leaves_no_file_behind() {
 async fn download_into_an_unwritable_place_is_an_io_error() {
     let server = Server::start(|_| Reply::status(200).body(b"x")).await;
     let remote = remote_to(&server);
-    let blocked = scratch("blocked").join("no-such-folder").join("x");
+    let folder = scratch("blocked");
+    let blocked = folder.join("no-such-folder").join("x");
 
     let error = remote.download("a", &blocked).await.expect_err("error");
     assert!(matches!(error, RemoteError::Io { .. }));
@@ -305,16 +323,11 @@ async fn the_transport_removes_and_creates_through_the_file_and_folder_endpoints
     remote.remove(&rel("gone.txt")).await.expect("removed");
     remote.create_directory(&rel("new")).await.expect("created");
 
-    let calls: Vec<_> = server
-        .requests()
-        .into_iter()
-        .map(|request| (request.method, request.target))
-        .collect();
     assert_eq!(
-        calls,
+        calls(&server),
         [
-            ("DELETE".to_owned(), "/v1/files/gone.txt".to_owned()),
-            ("POST".to_owned(), "/v1/folders/new".to_owned()),
+            call("DELETE", "/v1/files/gone.txt"),
+            call("POST", "/v1/folders/new"),
         ]
     );
 }
@@ -339,15 +352,16 @@ fn only(path: &Path) -> Vec<u8> {
     std::fs::read(path).expect("readable")
 }
 
-fn big_file(name: &str, bytes: &[u8]) -> PathBuf {
-    let path = scratch(name).join("big.bin");
+fn big_file(name: &str, bytes: &[u8]) -> (Scratch, PathBuf) {
+    let folder = scratch(name);
+    let path = folder.join("big.bin");
     std::fs::write(&path, bytes).expect("source");
-    path
+    (folder, path)
 }
 
 #[tokio::test]
 async fn a_file_over_the_chunk_size_is_opened_sent_in_order_and_finished() {
-    let path = big_file("chunks", b"0123456789");
+    let (_folder, path) = big_file("chunks", b"0123456789");
     let server =
         Server::start(
             |request| match (request.method.as_str(), request.target.as_str()) {
@@ -400,7 +414,7 @@ async fn a_file_over_the_chunk_size_is_opened_sent_in_order_and_finished() {
 
 #[tokio::test]
 async fn a_file_exactly_the_chunk_size_still_goes_in_one_put() {
-    let path = big_file("exact", b"0123");
+    let (_folder, path) = big_file("exact", b"0123");
     let server = Server::start(|_| Reply::json(200, NODE)).await;
     remote_to(&server)
         .upload_chunked("x", &path, None, 4)
@@ -413,7 +427,7 @@ async fn a_file_exactly_the_chunk_size_still_goes_in_one_put() {
 
 #[tokio::test]
 async fn a_zero_chunk_size_means_the_default_not_an_endless_loop() {
-    let path = big_file("zero", b"0123456789");
+    let (_folder, path) = big_file("zero", b"0123456789");
     let server = Server::start(|_| Reply::json(200, NODE)).await;
     remote_to(&server)
         .upload_chunked("x", &path, None, 0)
@@ -424,7 +438,7 @@ async fn a_zero_chunk_size_means_the_default_not_an_endless_loop() {
 
 #[tokio::test]
 async fn an_upload_resumes_from_the_offset_the_server_asks_for() {
-    let path = big_file("resume", b"0123456789");
+    let (_folder, path) = big_file("resume", b"0123456789");
     let first = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&first);
     let server =
@@ -469,7 +483,7 @@ async fn an_upload_resumes_from_the_offset_the_server_asks_for() {
 
 #[tokio::test]
 async fn a_server_error_on_a_chunk_is_retried_from_the_offset_the_server_reports() {
-    let path = big_file("retry", b"0123456789");
+    let (_folder, path) = big_file("retry", b"0123456789");
     let attempts = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&attempts);
     let server =
@@ -501,7 +515,7 @@ async fn a_server_error_on_a_chunk_is_retried_from_the_offset_the_server_reports
 
 #[tokio::test]
 async fn a_fatal_chunk_error_abandons_the_upload_session() {
-    let path = big_file("fatal", b"0123456789");
+    let (_folder, path) = big_file("fatal", b"0123456789");
     let server =
         Server::start(
             |request| match (request.method.as_str(), request.target.as_str()) {
@@ -527,7 +541,7 @@ async fn a_fatal_chunk_error_abandons_the_upload_session() {
 
 #[tokio::test]
 async fn a_refused_open_is_reported_and_there_is_no_session_to_abandon() {
-    let path = big_file("refused", b"0123456789");
+    let (_folder, path) = big_file("refused", b"0123456789");
     let server = Server::start(|_| Reply::json(422, r#"{"error":"too big"}"#)).await;
 
     let error = remote_to(&server)
@@ -540,7 +554,7 @@ async fn a_refused_open_is_reported_and_there_is_no_session_to_abandon() {
 
 #[tokio::test]
 async fn a_stale_precondition_at_finish_abandons_the_session_and_reports_the_change() {
-    let path = big_file("finish", b"0123456789");
+    let (_folder, path) = big_file("finish", b"0123456789");
     let server =
         Server::start(
             |request| match (request.method.as_str(), request.target.as_str()) {
@@ -571,7 +585,7 @@ async fn a_stale_precondition_at_finish_abandons_the_session_and_reports_the_cha
 
 #[tokio::test]
 async fn a_file_that_shrinks_during_the_upload_fails_instead_of_sending_garbage() {
-    let path = big_file("shrinks", b"0123456789");
+    let (_folder, path) = big_file("shrinks", b"0123456789");
     let truncating = path.clone();
     let server =
         Server::start(
