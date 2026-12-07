@@ -5,7 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CONTENT } from './content/content';
-import { type Locale, localeOf, withLocale, withoutLocale } from './content/locale';
+import { type Locale, anchorOn, localeOf, withLocale, withoutLocale } from './content/locale';
 
 @Injectable({ providedIn: 'root' })
 export class Localisation {
@@ -31,6 +31,7 @@ export class Localisation {
   readonly alternateUrl = computed(() =>
     withLocale(this.alternateLocale(), withoutLocale(this.url())),
   );
+  readonly contentAnchor = computed(() => anchorOn(this.url(), 'content'));
 
   constructor() {
     this.document.documentElement.lang = this.locale();

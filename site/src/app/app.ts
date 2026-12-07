@@ -12,7 +12,7 @@ import { Localisation } from './localisation';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  private readonly localisation = inject(Localisation);
+  protected readonly localisation = inject(Localisation);
 
   protected readonly chrome = computed(() => this.localisation.content().chrome);
 }
