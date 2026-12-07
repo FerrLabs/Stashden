@@ -4,6 +4,13 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.13] - 2026-12-07
+
+### Bug Fixes
+
+- fix(site): keep the page and its language on skip link, query and fragment (#636)
+- fix(site): render a not found page for unknown URLs (#637)
+
 ## [0.62.12] - 2026-12-05
 
 ### Bug Fixes
