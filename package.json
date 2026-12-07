@@ -7,6 +7,6 @@
     "dev": "pnpm --filter @stashden/web dev",
     "dev:site": "pnpm --filter @stashden/site dev",
     "lint": "pnpm -r lint",
-    "test": "pnpm --filter @stashden/web test"
+    "test": "pnpm -r test"
   }
 }

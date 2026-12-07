@@ -69,9 +69,18 @@ export type ApiContent = {
   gaps: { heading: string; body: string };
 };
 
+export type NotFoundContent = {
+  documentTitle: string;
+  description: string;
+  heading: string;
+  lead: string;
+  home: string;
+};
+
 export type SiteContent = {
   chrome: Chrome;
   home: HomeContent;
   install: InstallContent;
   api: ApiContent;
+  notFound: NotFoundContent;
 };

@@ -899,6 +899,7 @@ it needs `libxkbcommon-dev`, `libxkbcommon-x11-dev`, `libwayland-dev`, `libxcb1-
 The site is a separate Angular app under `site/`, prerendered to static files in `site/dist`, with
 `pnpm run dev:site` for the dev server. It carries the install and API pages, so a change to a
 config key or an endpoint updates `site/src/app/content/` in the same pull request.
+A host serves `index.csr.html` for a path with no file, which renders the not found page.
 
 ### Languages of the web app
 

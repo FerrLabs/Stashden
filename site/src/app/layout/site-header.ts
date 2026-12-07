@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { type IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { Localisation } from '../localisation';
 
 @Component({
@@ -11,6 +11,12 @@ import { Localisation } from '../localisation';
 })
 export class SiteHeader {
   protected readonly localisation = inject(Localisation);
+  protected readonly currentPage: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
 
   protected readonly chrome = computed(() => this.localisation.content().chrome);
 }

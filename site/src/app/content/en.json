@@ -495,5 +495,12 @@
       "heading": "What is missing",
       "body": "A path that is not in the table above answers 404."
     }
+  },
+  "notFound": {
+    "documentTitle": "Page not found, Stashden",
+    "description": "There is no page at this address.",
+    "heading": "Page not found",
+    "lead": "There is no page at this address.",
+    "home": "Go to the overview"
   }
 }

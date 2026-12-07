@@ -495,5 +495,12 @@
       "heading": "Ce qui manque",
       "body": "Un chemin absent du tableau ci-dessus répond 404."
     }
+  },
+  "notFound": {
+    "documentTitle": "Page introuvable, Stashden",
+    "description": "Il n'y a aucune page à cette adresse.",
+    "heading": "Page introuvable",
+    "lead": "Il n'y a aucune page à cette adresse.",
+    "home": "Retour à la présentation"
   }
 }
