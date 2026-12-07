@@ -67,7 +67,7 @@ jobs:
 
   kani:
     name: Kani
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@e19d361f8128b509aecc9a318d36772e3e8242a7 # main
     permissions:
       contents: read
 
@@ -115,14 +115,14 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@e19d361f8128b509aecc9a318d36772e3e8242a7 # main
 
   all-passed:
     name: All passed
     if: always()
     needs: [build, kani, web, chart, compose, title]
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@e19d361f8128b509aecc9a318d36772e3e8242a7 # main
     with:
       needs: ${{ toJSON(needs) }}
       must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
