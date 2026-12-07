@@ -7,19 +7,21 @@
         [routerLink]="localisation.link('/')"
         routerLinkActive="current"
         ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLinkActiveOptions]="currentPage"
         >{{ chrome().nav.overview }}</a
       >
       <a
         [routerLink]="localisation.link('/install')"
         routerLinkActive="current"
         ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="currentPage"
         >{{ chrome().nav.install }}</a
       >
       <a
         [routerLink]="localisation.link('/api')"
         routerLinkActive="current"
         ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="currentPage"
         >{{ chrome().nav.api }}</a
       >
     </nav>

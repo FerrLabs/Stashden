@@ -230,6 +230,9 @@ importers:
       '@angular/compiler-cli':
         specifier: ^22.0.0
         version: 22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3)
+      '@types/node':
+        specifier: ^26.0.0
+        version: 26.6.11
       typescript:
         specifier: ~6.0.0
         version: 6.0.3
