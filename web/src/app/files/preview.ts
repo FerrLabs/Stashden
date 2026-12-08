@@ -27,9 +27,11 @@ type Shown =
   | { kind: 'failed'; reason: string };
 
 let nextTitle = 0;
+import { Icon } from '../shared/icon';
 
 @Component({
   selector: 'rx-preview',
+  imports: [Icon],
   templateUrl: './preview.html',
   styleUrl: './preview.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
