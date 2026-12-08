@@ -72,6 +72,18 @@ jobs:
       - name: Install cargo-packager from its pinned version, with no restored cache, since this job signs what it builds
         run: cargo install cargo-packager --version 0.11.8 --locked
 
+      - name: Give cargo-packager a checksum-pinned AppRun with mode 0755, since it stores its own download as 0764 and appimagetool refuses an AppRun others cannot execute
+        if: runner.os == 'Linux'
+        env:
+          APPRUN_URL: https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-x86_64
+          APPRUN_SHA256: f30140a43a0a59e46db21bdefdf749b9e9f2c6946e92afabbacf98b8ae73fb4f
+        run: |
+          set -euo pipefail
+          download="$RUNNER_TEMP/AppRun-x86_64"
+          curl -fsSL -o "$download" "$APPRUN_URL"
+          echo "$APPRUN_SHA256  $download" | sha256sum -c -
+          install -D -m 0755 "$download" "${XDG_CACHE_HOME:-$HOME/.cache}/.cargo-packager/AppImage/AppRun-x86_64"
+
       - name: Sign the Windows installer when Azure Artifact Signing is fully configured, never when half of it is
         id: signing
         if: runner.os == 'Windows'

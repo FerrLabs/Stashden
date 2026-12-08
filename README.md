@@ -154,8 +154,16 @@ configuration in `app/Cargo.toml`:
 cargo install cargo-packager --version 0.11.8 --locked
 cargo build --release -p stashden-app
 cp target/release/stashden-app target/release/Stashden
+curl -fsSL -o /tmp/AppRun-x86_64 \
+  https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-x86_64
+echo "f30140a43a0a59e46db21bdefdf749b9e9f2c6946e92afabbacf98b8ae73fb4f  /tmp/AppRun-x86_64" | sha256sum -c -
+install -D -m 0755 /tmp/AppRun-x86_64 "${XDG_CACHE_HOME:-$HOME/.cache}/.cargo-packager/AppImage/AppRun-x86_64"
 cargo packager -p stashden-app --release --formats appimage
 ```
+
+cargo-packager 0.11.8 stores the `AppRun` it downloads with mode `0764`, and current appimagetool
+refuses an `AppRun` that other users cannot execute, so the `AppRun` is put in its cache with mode
+`0755` first, the same file the workflow pins.
 
 The binary is copied to `Stashden` first so the installer lays out the same `Stashden.exe`,
 shortcuts and registry keys as the Tauri build it replaces. On Windows copy `stashden-app.exe` to
