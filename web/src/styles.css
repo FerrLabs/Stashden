@@ -1,5 +1,6 @@
 :root {
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --measure: 64rem;
   --gutter: 1.5rem;
@@ -8,6 +9,7 @@
   --page: #f6f8fa;
   --surface: #ffffff;
   --surface-raised: #f2f7fb;
+  --surface-menu: #ffffff;
   --ink: #0f172a;
   --ink-muted: #4a5a72;
   --ink-faint: #5d6b82;
@@ -16,11 +18,14 @@
   --rule-strong: #b9c5d4;
   --accent: #0284c7;
   --accent-ink: #0369a1;
+  --accent-ink-hover: #036fab;
   --accent-wash: #eaf6fd;
   --accent-contrast: #ffffff;
   --danger: #b42318;
   --danger-ink: #912018;
   --danger-wash: #fdecea;
+  --scrim: rgb(8 15 26 / 55%);
+  --shadow-menu: 0 10px 30px rgb(8 15 26 / 12%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +33,7 @@
     --page: #0b1220;
     --surface: #0f1828;
     --surface-raised: #142033;
+    --surface-menu: #142033;
     --ink: #e8eef7;
     --ink-muted: #a3b2c8;
     --ink-faint: #7f8ea6;
@@ -36,11 +42,14 @@
     --rule-strong: #33455f;
     --accent: #38bdf8;
     --accent-ink: #7dd3fc;
+    --accent-ink-hover: #85e0ff;
     --accent-wash: #0e1e2f;
     --accent-contrast: #04121d;
     --danger: #f97066;
     --danger-ink: #fda29b;
     --danger-wash: #2a1414;
+    --scrim: rgb(2 6 12 / 70%);
+    --shadow-menu: 0 10px 30px rgb(0 0 0 / 50%);
   }
 }
 
@@ -84,11 +93,12 @@ button.primary {
 }
 
 button.primary:hover:not(:disabled) {
-  filter: brightness(1.06);
+  border-color: var(--accent-ink-hover);
+  background: var(--accent-ink-hover);
 }
 
 button.ghost:hover {
-  border-color: var(--accent-rule, var(--accent));
+  border-color: var(--accent);
   color: var(--accent-ink);
 }
 
