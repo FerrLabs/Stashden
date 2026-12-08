@@ -4,6 +4,18 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.14] - 2026-12-08
+
+### Bug Fixes
+
+- fix(web): style the provider sign-in, zip download and retry buttons like the rest of the app (#613)
+- fix(web): align the accounts page with the shell and remove its horizontal scroll (#612)
+
+### Refactoring
+
+- refactor(web): render inline icons from one component at 16 or 20 px with a single stroke width (#611)
+- refactor(web): move the scrim, menu shadow, monospace stack and primary hover to tokens (#610)
+
 ## [0.62.13] - 2026-12-07
 
 ### Bug Fixes
