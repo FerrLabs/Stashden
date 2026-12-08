@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.62.15] - 2026-12-08
+
+### Bug Fixes
+
+- fix(desktop): ship the AppImage AppRun with mode 0755 so appimagetool accepts it (#640)
+
 ## [0.62.14] - 2026-12-08
 
 ### Bug Fixes

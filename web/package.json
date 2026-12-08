@@ -1,7 +1,7 @@
 {
   "name": "@stashden/web",
   "private": true,
-  "version": "0.62.14",
+  "version": "0.62.15",
   "type": "module",
   "scripts": {
     "ng": "ng",
