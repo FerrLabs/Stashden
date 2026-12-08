@@ -10,3 +10,8 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+* + .provider {
+  display: block;
+  margin-top: 1rem;
+}
