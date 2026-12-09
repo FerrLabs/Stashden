@@ -210,7 +210,7 @@ importers:
         version: 0.6.4(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@fontsource-variable/fraunces':
         specifier: ^5.2.0
-        version: 5.3.0
+        version: 5.3.1
       rxjs:
         specifier: ^7.8.0
         version: 7.8.2
@@ -691,8 +691,8 @@ packages:
       '@angular/core':
         optional: true
 
-  '@fontsource-variable/fraunces@5.3.0':
-    resolution: {integrity: sha512-9BYGySn4AHEJdgp9Z28tQ3X+laJMEOITXkQarZXeloWQZDq5oOvXJ3kDA8c7MGIfpogIaZfjrQBqmda8POOCKA==}
+  '@fontsource-variable/fraunces@5.3.1':
+    resolution: {integrity: sha512-/OitBdfr1lVvUPNyR/AYqc0qhzcA0woIXa+aaVj07oXBr9eTvKa7L9S9tpLTgW/9s6Ye6sZ9f+wSlmLGhGZO3g==}
 
   '@grafana/faro-core@2.16.0':
     resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==}
@@ -2850,7 +2850,7 @@ snapshots:
     optionalDependencies:
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
 
-  '@fontsource-variable/fraunces@5.3.0': {}
+  '@fontsource-variable/fraunces@5.3.1': {}
 
   '@grafana/faro-core@2.16.0':
     dependencies:
