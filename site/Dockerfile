@@ -9,7 +9,8 @@ COPY tsconfig.base.json ./
 COPY site site
 RUN pnpm --filter @stashden/site build
 
-FROM docker.io/nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+FROM docker.io/nginxinc/nginx-unprivileged:alpine
 COPY --from=build /build/site/dist /usr/share/nginx/html
 COPY site/nginx.conf /etc/nginx/conf.d/default.conf
+USER 101
 EXPOSE 8080
