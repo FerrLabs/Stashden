@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.63.0] - 2026-12-09
+
+### Features
+
+- feat(site): publish the marketing site as a container image (#647)
+
 ## [0.62.15] - 2026-12-08
 
 ### Bug Fixes
