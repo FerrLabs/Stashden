@@ -337,6 +337,9 @@ Separate builds. They cannot import `@ferrlabs/ui-*`, for the same reason `api/`
 pages are prose, the type makes a missing French string a compile error, and each locale is a route
 prefix that the prerenderer walks on its own.
 
+Releases publish the site as `ghcr.io/ferrlabs/stashden-site`, an nginx image that answers unknown
+URLs with `index.csr.html` and a 404, so the client renders the localised not found page.
+
 ### deploy
 
 The self-host story is a product surface, not an afterthought. One container image, one compose file
