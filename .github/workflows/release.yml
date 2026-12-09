@@ -77,3 +77,13 @@ jobs:
       id-token: write
     with:
       version: ${{ needs.released.outputs.version }}
+
+  site-image:
+    needs: released
+    if: needs.released.outputs.version != ''
+    uses: ./.github/workflows/site-image.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      version: ${{ needs.released.outputs.version }}
