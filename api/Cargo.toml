@@ -39,7 +39,6 @@ tracing-subscriber = { workspace = true }
 blake3 = { workspace = true }
 jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 argon2 = { workspace = true }
-getrandom = "0.4"
 percent-encoding = { workspace = true }
 crc32fast = "1"
 quick-xml = "0.42"
@@ -66,6 +65,8 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 http-body-util = "0.1"
 tower = { version = "0.5", features = ["util"] }
 zip = { version = "9", default-features = false }
+rsa = "0.10"
+getrandom = { version = "0.4", features = ["sys_rng"] }
 
 [lints]
 workspace = true

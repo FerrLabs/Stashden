@@ -5,7 +5,8 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 
 function pathOf(url: string): string {
-  return url.replace(/[?#].*$/, '');
+  const end = url.search(/[?#]/);
+  return end === -1 ? url : url.slice(0, end);
 }
 
 export function localeOf(url: string): Locale {
@@ -24,5 +25,6 @@ export function withLocale(locale: Locale, path: string): string {
 }
 
 export function anchorOn(url: string, id: string): string {
-  return `${url.replace(/#.*$/, '')}#${id}`;
+  const hash = url.indexOf('#');
+  return `${hash === -1 ? url : url.slice(0, hash)}#${id}`;
 }

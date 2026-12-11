@@ -1,18 +1,44 @@
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 
 use axum::extract::State;
 use axum::response::IntoResponse;
 use axum::routing::{get, post};
 use axum::{Form, Json, Router};
+use base64::Engine;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use jsonwebtoken::{Algorithm, EncodingKey, Header};
+use getrandom::SysRng;
+use rsa::RsaPrivateKey;
+use rsa::pkcs1::{EncodeRsaPrivateKey, LineEnding};
+use rsa::traits::PublicKeyParts;
 use serde_json::{Value, json};
 
 use super::*;
 
-const KEY_PEM: &str = include_str!("test_key.pem");
-const MODULUS: &str = "1l7pypdM3JkHGkz6fnxDuJZ8QD5INl8x98YGg42PvdSy7h3OSBsoYy370x0JkM57_AOcs2-FZFnng7V4L08AIOlfV2R39BwdvEA36TljfmK_ZsyoBdsFNROw0wFCNYfIPIXnNXuSHToBHJN6HAPNvNrpGqTjvrTsNqGr4hZA0NOoY8hvjrNf_Oggz6hrGe2zQJRxhoJGsoBoQjcYo9tx-MVfMN_INxuMtpNCgvE2ZyBMw9nYWcnBSA9DQnaAPKMfco4J0D0-Kz5nPzGeSqTd-4M3bsz-Fa7kCPp9BLV_QfcDmJbdiMPRTp6IqfQLDC_UcUIZbF1JcbtABgBDeBsl8Q";
 const CLIENT: &str = "stashden-client";
+
+struct TestKey {
+    pem: String,
+    modulus: String,
+}
+
+fn test_key() -> &'static TestKey {
+    static KEY: OnceLock<TestKey> = OnceLock::new();
+    KEY.get_or_init(|| {
+        let private = RsaPrivateKey::new(&mut SysRng, 2048).expect("generating the test key");
+        let pem = private
+            .to_pkcs1_pem(LineEnding::LF)
+            .expect("encoding the test key")
+            .to_string();
+        let modulus = URL_SAFE_NO_PAD.encode(private.n().to_be_bytes());
+        TestKey { pem, modulus }
+    })
+}
+
+fn modulus() -> &'static str {
+    &test_key().modulus
+}
 
 #[derive(Default)]
 struct Provider {
@@ -44,7 +70,7 @@ impl Idp {
         });
 
         *provider.issuer.lock().unwrap() = base.clone();
-        *provider.keys.lock().unwrap() = json!([{"kid": "k1", "n": MODULUS, "e": "AQAB"}]);
+        *provider.keys.lock().unwrap() = json!([{"kid": "k1", "n": modulus(), "e": "AQAB"}]);
         Self { base, provider }
     }
 
@@ -137,7 +163,7 @@ fn sign(claims: &Value, kid: Option<&str>) -> String {
     jsonwebtoken::encode(
         &header,
         claims,
-        &EncodingKey::from_rsa_pem(KEY_PEM.as_bytes()).expect("test key"),
+        &EncodingKey::from_rsa_pem(test_key().pem.as_bytes()).expect("test key"),
     )
     .expect("signing")
 }
@@ -330,7 +356,7 @@ async fn a_token_signed_with_a_symmetric_algorithm_is_refused() {
     let token = jsonwebtoken::encode(
         &Header::new(Algorithm::HS256),
         &good_claims(&idp.base),
-        &EncodingKey::from_secret(MODULUS.as_bytes()).expect("secret"),
+        &EncodingKey::from_secret(modulus().as_bytes()).expect("secret"),
     )
     .expect("signing");
     idp.serve_id_token(&token);
@@ -364,8 +390,8 @@ async fn a_token_naming_no_key_uses_the_only_one_published() {
 async fn a_token_naming_no_key_among_several_is_refused() {
     let idp = Idp::start().await;
     idp.serve_keys(json!([
-        {"kid": "k1", "n": MODULUS, "e": "AQAB"},
-        {"kid": "k2", "n": MODULUS, "e": "AQAB"},
+        {"kid": "k1", "n": modulus(), "e": "AQAB"},
+        {"kid": "k2", "n": modulus(), "e": "AQAB"},
     ]));
     idp.serve_id_token(&sign(&good_claims(&idp.base), None));
 
@@ -380,7 +406,7 @@ async fn the_key_the_header_names_is_picked_out_of_several() {
     let idp = Idp::start().await;
     idp.serve_keys(json!([
         {"kid": "decoy", "n": "AQAB", "e": "AQAB"},
-        {"kid": "k1", "n": MODULUS, "e": "AQAB"},
+        {"kid": "k1", "n": modulus(), "e": "AQAB"},
     ]));
     idp.serve_id_token(&sign(&good_claims(&idp.base), Some("k1")));
 
