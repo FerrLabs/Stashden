@@ -39,6 +39,7 @@ tracing-subscriber = { workspace = true }
 blake3 = { workspace = true }
 jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 argon2 = { workspace = true }
+getrandom = "0.4"
 percent-encoding = { workspace = true }
 crc32fast = "1"
 quick-xml = "0.42"
