@@ -9,7 +9,7 @@ use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use getrandom::SysRng;
 use jsonwebtoken::{Algorithm, EncodingKey, Header};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 use rsa::pkcs1::{EncodeRsaPrivateKey, LineEnding};
 use rsa::traits::PublicKeyParts;
 use serde_json::{Value, json};
@@ -26,7 +26,7 @@ struct TestKey {
 fn test_key() -> &'static TestKey {
     static KEY: OnceLock<TestKey> = OnceLock::new();
     KEY.get_or_init(|| {
-        let private = RsaPrivateKey::new(&mut SysRng, 2048).expect("generating the test key");
+        let private = PrivateKey::new(&mut SysRng, 2048).expect("generating the test key");
         let pem = private
             .to_pkcs1_pem(LineEnding::LF)
             .expect("encoding the test key")
