@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.63.2] - 2026-12-12
+
+### Bug Fixes
+
+- fix(sonar): drop the committed test key and the backtracking locale regexes (#655)
+
 ## [0.63.1] - 2026-12-11
 
 ### Bug Fixes
