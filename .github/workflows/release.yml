@@ -31,7 +31,7 @@ jobs:
       - name: The postBump hook runs cargo update to keep Cargo.lock in step
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
 
-      - uses: FerrLabs/FerrFlow@971f40f57c74991c4b7c281ae0551ca099603423 # v7
+      - uses: FerrLabs/FerrFlow@0ba691ebaf4b0639dc29490cc27d051fe1a3fe91 # v7
         with:
           bot: true
           dry_run: ${{ inputs.dry_run || false }}
