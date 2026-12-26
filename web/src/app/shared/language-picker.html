@@ -24,16 +24,16 @@
     #trigger
     type="button"
     class="trigger"
-    [attr.aria-expanded]="open()"
-    [attr.aria-controls]="open() ? 'language-options' : null"
+    [attr.aria-expanded]="choices.open()"
+    [attr.aria-controls]="choices.open() ? 'language-options' : null"
     [attr.aria-label]="t('language.current', { name: currentName() })"
     [title]="t('language.current', { name: currentName() })"
-    (click)="open.set(!open())"
+    (click)="choices.toggle()"
   >
     <ng-container [ngTemplateOutlet]="glyph" />
   </button>
 }
-@if (inMenu() || open()) {
+@if (inMenu() || choices.open()) {
   <fieldset
     id="language-options"
     class="picker"
@@ -54,7 +54,7 @@
           [attr.role]="inMenu() ? 'menuitemradio' : null"
           [attr.aria-checked]="inMenu() ? option.code === current() : null"
           [attr.aria-pressed]="inMenu() ? null : option.code === current()"
-          (click)="pick(option.code)"
+          (click)="choose(option.code); choices.dismiss()"
         >
           {{ option.name }}
         </button>
