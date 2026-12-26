@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.1] - 2026-12-26
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/archtest to ^0.1.1 (#683)
+
 ## [0.64.0] - 2026-12-26
 
 ### Features
