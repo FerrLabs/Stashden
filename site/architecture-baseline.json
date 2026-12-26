@@ -1,0 +1,8 @@
+{
+  "pages-not-on-layout": [
+    "src/app/pages/api/api.ts -> src/app/layout/code-block.ts",
+    "src/app/pages/api/api.ts -> src/app/layout/doc-table.ts",
+    "src/app/pages/install/install.ts -> src/app/layout/code-block.ts",
+    "src/app/pages/install/install.ts -> src/app/layout/doc-table.ts"
+  ]
+}
