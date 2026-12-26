@@ -8,7 +8,7 @@
       "api": "API"
     },
     "languageName": "Français",
-    "languageSwitch": "Read in English",
+    "languageCurrent": "Langue : Français",
     "footer": {
       "tagline": "Stockage de fichiers auto-hébergé, écrit en Rust.",
       "linksLabel": "Liens du projet",

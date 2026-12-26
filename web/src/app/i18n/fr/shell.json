@@ -18,6 +18,7 @@
   "signIn.provider": "Se connecter avec votre fournisseur d’identité",
   "signIn.invalid": "Adresse e-mail ou mot de passe incorrect.",
   "language.label": "Langue",
+  "language.current": "Langue : {name}",
   "menu.displayName": "Modifier le nom affiché",
   "menu.password": "Modifier le mot de passe",
   "menu.appPasswords": "Mots de passe d’application",
