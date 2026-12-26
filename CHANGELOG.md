@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.0] - 2026-12-26
+
+### Features
+
+- feat: open the language choices from a translate icon (#682)
+
 ## [0.63.2] - 2026-12-12
 
 ### Bug Fixes
