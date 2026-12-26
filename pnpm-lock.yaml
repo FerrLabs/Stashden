@@ -231,8 +231,8 @@ importers:
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@ferrlabs/archtest':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
@@ -280,8 +280,8 @@ importers:
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@ferrlabs/archtest':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
@@ -689,8 +689,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ferrlabs/archtest@0.1.0':
-    resolution: {integrity: sha512-L2aPqL4+TuWbUsL4MM88NxRkvsBEdqePG9L0Hl1EFiENZKOWbJY+kbqcnJ7ouZ6+1hq76cFfn71hZmT9qMQRKA==}
+  '@ferrlabs/archtest@0.1.1':
+    resolution: {integrity: sha512-fCBhmOY/uqM0FWyv2W2fe6ZjTtozbITSuGBQtrbX6fOOaNyQxbjVTgJ1ueJdX0qKXUcJWmxkzaUY7ZOvX00NRA==}
     engines: {node: '>=22.12.0'}
 
   '@ferrlabs/telemetry@0.6.5':
@@ -3126,10 +3126,10 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@ferrlabs/archtest@0.1.0':
+  '@ferrlabs/archtest@0.1.1':
     dependencies:
       archunit: 2.6.0
-      typescript: 5.9.3
+      typescript: 6.0.3
       zod: 4.6.7
 
   '@ferrlabs/telemetry@0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))':
