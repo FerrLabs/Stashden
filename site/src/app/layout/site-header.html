@@ -26,16 +26,21 @@
       >
     </nav>
 
-    <div class="language" (keydown.escape)="dismiss(trigger)" (focusout)="closeUnlessInside($event)">
+    <div
+      #picker
+      class="language"
+      (keydown.escape)="choices.dismiss()"
+      (focusout)="choices.closeUnlessInside($event.relatedTarget)"
+    >
       <button
         #trigger
         type="button"
         class="language-trigger"
-        [attr.aria-expanded]="open()"
-        [attr.aria-controls]="open() ? 'site-languages' : null"
+        [attr.aria-expanded]="choices.open()"
+        aria-controls="site-languages"
         [attr.aria-label]="chrome().languageCurrent"
         [title]="chrome().languageCurrent"
-        (click)="open.set(!open())"
+        (click)="choices.toggle()"
       >
         <svg
           viewBox="0 0 24 24"
@@ -56,22 +61,20 @@
           <path d="M14 18h6" />
         </svg>
       </button>
-      @if (open()) {
-        <ul id="site-languages" class="language-menu">
-          @for (language of localisation.languages(); track language.locale) {
-            <li>
-              <a
-                [routerLink]="language.url"
-                [attr.lang]="language.locale"
-                [attr.hreflang]="language.locale"
-                [attr.aria-current]="language.current ? 'true' : null"
-                (click)="dismiss(trigger)"
-                >{{ language.name }}</a
-              >
-            </li>
-          }
-        </ul>
-      }
+      <ul id="site-languages" class="language-menu" [hidden]="!choices.open()">
+        @for (language of localisation.languages(); track language.locale) {
+          <li>
+            <a
+              [routerLink]="language.url"
+              [attr.lang]="language.locale"
+              [attr.hreflang]="language.locale"
+              [attr.aria-current]="language.current ? 'true' : null"
+              (click)="choices.dismiss()"
+              >{{ language.name }}</a
+            >
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </header>
