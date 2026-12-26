@@ -17,7 +17,7 @@ export type Chrome = {
   skipToContent: string;
   nav: { label: string; overview: string; install: string; api: string };
   languageName: string;
-  languageSwitch: string;
+  languageCurrent: string;
   footer: {
     tagline: string;
     linksLabel: string;
