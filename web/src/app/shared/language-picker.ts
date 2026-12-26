@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,10 +10,11 @@ import {
 import { chooseLocale, locale, t } from '../i18n/language';
 import { LANGUAGE_NAMES, LOCALES } from '../i18n/locale';
 import { Disclosure } from './disclosure';
+import { Icon } from './icon';
 
 @Component({
   selector: 'rx-language-picker',
-  imports: [NgTemplateOutlet],
+  imports: [Icon],
   templateUrl: './language-picker.html',
   styleUrl: './language-picker.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
