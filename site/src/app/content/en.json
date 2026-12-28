@@ -20,55 +20,116 @@
   "home": {
     "documentTitle": "Stashden, self-hosted file storage in Rust",
     "description": "Stashden is a self-hosted file server written in Rust: a web app, a REST API and WebDAV over a content-addressed blob store, under the AGPL.",
-    "heading": "Your files, on your hardware.",
-    "lead": "Stashden is a file server written in Rust. It keeps what you upload in a content-addressed blob store, serves it over a REST API and a web app, and runs on a machine you control.",
-    "install": "Install it",
+    "install": "Install Stashden",
     "source": "Read the source",
-    "status": {
-      "heading": "Where the project actually is",
-      "lead": "Early, and not usable end to end yet. Here is the split, so you can decide whether to run it now or watch it for a while.",
-      "shippedHeading": "Working today",
-      "shipped": [
-        "A content-addressed blob store on local disk, deduplicating identical uploads",
-        "The node tree, with per-user quotas and refcounts on the blobs",
-        "Upload, download, listing, trash and restore over REST",
-        "Password accounts with Argon2id, session tokens, and login from the web app, the desktop window and the CLI",
-        "App passwords, and the WebDAV surface they authenticate",
-        "Share links, with an optional expiry and an optional password, published and revoked from the web app",
-        "Sharing a folder or a file with another account on the instance, to view or to edit, over the web app, WebDAV and sync",
-        "Search by name, with the path each match was found at",
-        "Resumable uploads, so a large file over a bad link does not start again from zero",
-        "Thumbnails, made on demand and cached against the source digest",
-        "OIDC login alongside passwords, with an admin switch to turn passwords off",
-        "The sweep that collects blobs nothing points at any more",
-        "S3-compatible object storage as well as local disk, which is what lets the chart run more than one replica",
-        "Folder sync from the desktop window or the command line, keeping both copies when a file changed on both sides",
-        "Installers for Windows and Linux on every release, and updates installed from inside the app",
-        "Previous versions of a file, kept on every overwrite and restorable, counted against the quota"
-      ],
-      "plannedHeading": "Not written yet",
-      "planned": [
-        "A Windows installer signed so SmartScreen stops warning, and a macOS build"
-      ]
+    "hero": {
+      "heading": "Keep your files on a machine you own.",
+      "lead": "Stashden is a self-hosted file server. Browse, share and sync your files from a web app, a desktop app or any WebDAV client, with one server and a Postgres database behind them.",
+      "licence": "Free software under the AGPL-3.0, written in Rust.",
+      "alt": "The Stashden web app showing a list of folders and files, with one file selected and its actions visible: open, download, versions, share, rename and delete."
     },
-    "design": {
-      "heading": "How it is built",
+    "features": {
+      "heading": "What you can do with it",
+      "preview": {
+        "title": "Open a file without downloading it",
+        "body": "Images, PDFs and text files open in the browser. Search finds a file by part of its name and tells you which folder it is in, and a large upload that gets cut off resumes where it stopped.",
+        "alt": "A photo opened in the Stashden preview, with its name, its size and a download button above it."
+      },
+      "share": {
+        "title": "Share with a link or with an account",
+        "body": "A link works for people who have no account, and can carry an expiry date and a password. Someone with an account on your server can be given a folder or a file, to view or to edit.",
+        "alt": "The share dialog for a folder, with a choice between a link and an account, an expiry date and a password."
+      },
+      "versions": {
+        "title": "Get back what you overwrote or deleted",
+        "body": "Saving over a file keeps what it replaced, ten versions by default, ready to download or restore. Deleted files wait in the trash until you empty it.",
+        "alt": "The versions dialog for a file, listing three earlier versions with their dates and sizes, each with a download button and a restore button."
+      }
+    },
+    "clients": {
+      "heading": "Reach your files from where you work",
+      "lead": "Every client talks to the same server and sees the same files.",
       "items": [
         {
-          "title": "One blob store, addressed by content",
-          "body": "A file is stored under the hash of its bytes, so the same attachment uploaded twice costs one copy. Refcounts on the node tree decide when those bytes may go."
+          "title": "Web app",
+          "body": "The file browser shown above, in English and French. The server image includes it, so there is nothing else to deploy."
         },
         {
-          "title": "One interface, two hosts",
-          "body": "The browser app and the desktop window run the same Angular build. What differs is not the interface but what it is allowed to reach, and that lives in one file."
+          "title": "Desktop app",
+          "body": "A native app for Windows and Linux. It keeps a folder in sync, uploads the files you drop on its window and updates itself when you accept a new version."
         },
         {
-          "title": "A binary and a database",
-          "body": "Migrations are one command, stashden-api migrate, configuration is environment only, and there is no plugin system to keep secure. Upgrading is replacing the image."
+          "title": "Command line",
+          "body": "The stashden command lists, moves and deletes files, and its sync command keeps a local folder in step with the server. When a file changed on both sides, both copies are kept."
         },
         {
-          "title": "The source link is not decoration",
-          "body": "Stashden is AGPL-3.0. Run a modified version for other people and they get to read it, which is why the web app carries a link to the source of the build it came from."
+          "title": "WebDAV",
+          "body": "Mount your files in macOS Finder, Windows Explorer or any WebDAV client. Each one signs in with an app password that you can revoke on its own."
+        },
+        {
+          "title": "REST API",
+          "body": "The apps and the command line all go through the same REST API, and so can your scripts."
+        }
+      ],
+      "api": "Read the API reference"
+    },
+    "running": {
+      "heading": "What it takes to run",
+      "lead": "One server, one database, and somewhere to keep the files.",
+      "items": [
+        {
+          "title": "One binary and Postgres",
+          "body": "A single Rust binary serves the API, WebDAV and the web app. It needs Postgres 15 or later, and its settings come from the environment."
+        },
+        {
+          "title": "Local disk or S3",
+          "body": "Files are stored on a local disk or in an S3-compatible bucket, under the hash of their content, so the same file uploaded twice is kept once."
+        },
+        {
+          "title": "Accounts under your control",
+          "body": "Sign in with a password or through your own OIDC provider. An administrator gives each account a role and a storage quota, and can disable or delete it."
+        },
+        {
+          "title": "Compose or Kubernetes",
+          "body": "A Compose file for one machine and a Helm chart for a cluster, with images for amd64 and arm64."
+        },
+        {
+          "title": "Backups you can verify",
+          "body": "The backup guide says in which order to copy the database and the files, and a check command finds missing or damaged files after a restore."
+        }
+      ],
+      "alt": "The accounts page: three accounts, each with its role, the storage it uses, and buttons for quota, password, unlock, delete and disable."
+    },
+    "status": {
+      "heading": "Where the project is",
+      "lead": "Stashden is early. Everything on this page works today, but the project is still on a 0.x version and can change between releases, so read the upgrade notes before each one.",
+      "missingHeading": "Not there yet",
+      "missing": [
+        "A macOS build of the desktop app",
+        "A signed Windows installer: until then, SmartScreen warns on first run"
+      ],
+      "omittedHeading": "Left out on purpose",
+      "omitted": [
+        "A plugin system or an extension API",
+        "Downgrades: migrations only move forward, and the way back from a release is the backup taken before it"
+      ]
+    },
+    "start": {
+      "heading": "Run it in three steps",
+      "lead": "With Docker Compose, on any machine that has Docker. The install guide also covers building from source and every setting.",
+      "steps": [
+        {
+          "title": "Set four values",
+          "body": "Clone the repository, then choose a database password, a signing secret, and the email and password of the first administrator."
+        },
+        {
+          "title": "Start the stack",
+          "body": "One command brings up the server, the web app and a Postgres for them. The first run builds the image, which takes a few minutes.",
+          "command": "docker compose -f deploy/docker-compose.yml up -d --build"
+        },
+        {
+          "title": "Sign in",
+          "body": "Open http://localhost:3001, sign in as that administrator and add the other accounts."
         }
       ]
     }

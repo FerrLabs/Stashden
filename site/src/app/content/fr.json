@@ -20,55 +20,116 @@
   "home": {
     "documentTitle": "Stashden, stockage de fichiers auto-hébergé en Rust",
     "description": "Stashden est un serveur de fichiers auto-hébergé écrit en Rust : une application web, une API REST et WebDAV au-dessus d'un stockage adressé par contenu, sous licence AGPL.",
-    "heading": "Vos fichiers, sur votre machine.",
-    "lead": "Stashden est un serveur de fichiers écrit en Rust. Il range ce que vous envoyez dans un stockage adressé par contenu, le sert via une API REST et une application web, et tourne sur une machine qui vous appartient.",
-    "install": "L'installer",
+    "install": "Installer Stashden",
     "source": "Lire les sources",
-    "status": {
-      "heading": "Où en est vraiment le projet",
-      "lead": "Jeune, et pas encore utilisable de bout en bout. Voici le partage, pour que vous décidiez de le faire tourner maintenant ou de l'observer encore un peu.",
-      "shippedHeading": "Ce qui fonctionne aujourd'hui",
-      "shipped": [
-        "Un stockage local adressé par contenu, qui déduplique les envois identiques",
-        "L'arbre des nœuds, avec les quotas par utilisateur et le comptage de références sur les blobs",
-        "Envoi, téléchargement, listage, corbeille et restauration via REST",
-        "Des comptes par mot de passe en Argon2id, des jetons de session, et la connexion depuis l'application web, la fenêtre desktop et la ligne de commande",
-        "Les mots de passe applicatifs, et le WebDAV qu'ils authentifient",
-        "Les liens de partage, avec expiration et mot de passe optionnels, publiés et révoqués depuis l'application web",
-        "Le partage d'un dossier ou d'un fichier avec un autre compte de l'instance, en lecture ou en écriture, depuis l'application web, WebDAV et la synchronisation",
-        "La recherche par nom, avec le chemin de chaque résultat",
-        "Les envois reprenables, pour qu'un gros fichier sur une mauvaise ligne ne reparte pas de zéro",
-        "Les miniatures, générées à la demande et mises en cache sur le digest de la source",
-        "La connexion OIDC à côté des mots de passe, avec un interrupteur admin pour couper ces derniers",
-        "Le ramasse-miettes qui récupère les blobs que plus rien ne référence",
-        "Le stockage objet compatible S3 en plus du disque local, ce qui permet au chart de faire tourner plusieurs répliques",
-        "La synchronisation d'un dossier depuis la fenêtre desktop ou la ligne de commande, qui garde les deux copies quand un fichier a changé des deux côtés",
-        "Des installeurs Windows et Linux à chaque release, et les mises à jour installées depuis l'application",
-        "Les versions précédentes d'un fichier, gardées à chaque écrasement et restaurables, comptées dans le quota"
-      ],
-      "plannedHeading": "Ce qui n'est pas encore écrit",
-      "planned": [
-        "Un installeur Windows signé pour que SmartScreen cesse d'avertir, et une version macOS"
-      ]
+    "hero": {
+      "heading": "Gardez vos fichiers sur une machine qui vous appartient.",
+      "lead": "Stashden est un serveur de fichiers à héberger vous-même. Parcourez, partagez et synchronisez vos fichiers depuis une application web, une application de bureau ou n'importe quel client WebDAV, avec un seul serveur et une base Postgres derrière.",
+      "licence": "Logiciel libre sous AGPL-3.0, écrit en Rust.",
+      "alt": "L'application web Stashden affichant une liste de dossiers et de fichiers, avec un fichier sélectionné et ses actions : ouvrir, télécharger, versions, partager, renommer et supprimer."
     },
-    "design": {
-      "heading": "Comment il est construit",
+    "features": {
+      "heading": "Ce que vous pouvez en faire",
+      "preview": {
+        "title": "Ouvrez un fichier sans le télécharger",
+        "body": "Les images, les PDF et les fichiers texte s'ouvrent dans le navigateur. La recherche retrouve un fichier à partir d'une partie de son nom et indique le dossier où il se trouve, et un gros envoi interrompu reprend là où il s'était arrêté.",
+        "alt": "Une photo ouverte dans l'aperçu de Stashden, avec son nom, sa taille et un bouton de téléchargement au-dessus."
+      },
+      "share": {
+        "title": "Partagez par lien ou avec un compte",
+        "body": "Un lien fonctionne pour les personnes sans compte, et peut porter une date d'expiration et un mot de passe. Une personne qui a un compte sur votre serveur peut recevoir un dossier ou un fichier, en lecture ou en modification.",
+        "alt": "La fenêtre de partage d'un dossier, avec le choix entre un lien et un compte, une date d'expiration et un mot de passe."
+      },
+      "versions": {
+        "title": "Récupérez ce que vous avez écrasé ou supprimé",
+        "body": "Enregistrer par-dessus un fichier conserve ce qu'il remplaçait, dix versions par défaut, à télécharger ou à restaurer. Les fichiers supprimés attendent dans la corbeille jusqu'à ce que vous la vidiez.",
+        "alt": "La fenêtre des versions d'un fichier, qui liste trois versions précédentes avec leur date et leur taille, chacune avec un bouton pour la télécharger et un pour la restaurer."
+      }
+    },
+    "clients": {
+      "heading": "Accédez à vos fichiers là où vous travaillez",
+      "lead": "Tous les clients parlent au même serveur et voient les mêmes fichiers.",
       "items": [
         {
-          "title": "Un stockage adressé par contenu",
-          "body": "Un fichier est rangé sous l'empreinte de ses octets : la même pièce jointe envoyée deux fois ne coûte qu'une copie. Le comptage de références sur l'arbre décide quand ces octets peuvent partir."
+          "title": "Application web",
+          "body": "Le navigateur de fichiers montré plus haut, en français et en anglais. L'image du serveur l'inclut : il n'y a rien d'autre à déployer."
         },
         {
-          "title": "Une interface, deux hôtes",
-          "body": "L'application web et la fenêtre desktop exécutent le même build Angular. Ce qui change entre les deux n'est pas l'interface mais ce qu'elle a le droit d'atteindre, et cela tient dans un seul fichier."
+          "title": "Application de bureau",
+          "body": "Une application native pour Windows et Linux. Elle garde un dossier synchronisé, envoie les fichiers que vous déposez sur sa fenêtre et se met à jour quand vous acceptez une nouvelle version."
         },
         {
-          "title": "Un binaire et une base",
-          "body": "Les migrations tournent au démarrage, la configuration est uniquement dans l'environnement, et il n'y a pas de système de plugins à sécuriser. Mettre à jour, c'est remplacer l'image."
+          "title": "Ligne de commande",
+          "body": "La commande stashden liste, déplace et supprime des fichiers, et sa commande sync garde un dossier local aligné sur le serveur. Quand un fichier a changé des deux côtés, les deux copies sont conservées."
         },
         {
-          "title": "Le lien vers les sources n'est pas décoratif",
-          "body": "Stashden est sous AGPL-3.0. Faites tourner une version modifiée pour d'autres et ils ont le droit de la lire, d'où le lien que l'application web porte vers les sources du build qu'elle sert."
+          "title": "WebDAV",
+          "body": "Montez vos fichiers dans le Finder de macOS, l'Explorateur Windows ou n'importe quel client WebDAV. Chacun se connecte avec un mot de passe d'application que vous pouvez révoquer séparément."
+        },
+        {
+          "title": "API REST",
+          "body": "Les applications et la ligne de commande passent toutes par la même API REST, et vos scripts le peuvent aussi."
+        }
+      ],
+      "api": "Lire la référence de l'API"
+    },
+    "running": {
+      "heading": "Ce qu'il faut pour le faire tourner",
+      "lead": "Un serveur, une base de données et un endroit où ranger les fichiers.",
+      "items": [
+        {
+          "title": "Un binaire et Postgres",
+          "body": "Un seul binaire Rust sert l'API, WebDAV et l'application web. Il lui faut Postgres 15 ou plus récent, et sa configuration vient de l'environnement."
+        },
+        {
+          "title": "Disque local ou S3",
+          "body": "Les fichiers sont rangés sur un disque local ou dans un stockage compatible S3, sous l'empreinte de leur contenu : le même fichier envoyé deux fois n'est gardé qu'une fois."
+        },
+        {
+          "title": "Des comptes que vous maîtrisez",
+          "body": "La connexion se fait par mot de passe ou via votre fournisseur OIDC. Un administrateur donne à chaque compte un rôle et un quota de stockage, et peut le désactiver ou le supprimer."
+        },
+        {
+          "title": "Compose ou Kubernetes",
+          "body": "Un fichier Compose pour une seule machine et un chart Helm pour un cluster, avec des images pour amd64 et arm64."
+        },
+        {
+          "title": "Des sauvegardes vérifiables",
+          "body": "Le guide de sauvegarde donne l'ordre dans lequel copier la base et les fichiers, et une commande de vérification repère les fichiers manquants ou abîmés après une restauration."
+        }
+      ],
+      "alt": "La page des comptes : trois comptes, chacun avec son rôle, l'espace qu'il occupe et des boutons pour le quota, le mot de passe, le déverrouillage, la suppression et la désactivation."
+    },
+    "status": {
+      "heading": "Où en est le projet",
+      "lead": "Stashden est jeune. Tout ce que montre cette page fonctionne aujourd'hui, mais le projet est encore en version 0.x et peut changer d'une version à l'autre : lisez les notes de mise à jour avant chacune.",
+      "missingHeading": "Pas encore disponible",
+      "missing": [
+        "Une version macOS de l'application de bureau",
+        "Un installeur Windows signé : d'ici là, SmartScreen avertit au premier lancement"
+      ],
+      "omittedHeading": "Laissé de côté volontairement",
+      "omitted": [
+        "Un système de plugins ou une API d'extension",
+        "Le retour à une version antérieure : les migrations ne vont que vers l'avant, et le chemin du retour est la sauvegarde faite avant la mise à jour"
+      ]
+    },
+    "start": {
+      "heading": "Lancez-le en trois étapes",
+      "lead": "Avec Docker Compose, sur n'importe quelle machine qui a Docker. Le guide d'installation couvre aussi la compilation depuis les sources et tous les réglages.",
+      "steps": [
+        {
+          "title": "Définissez quatre valeurs",
+          "body": "Clonez le dépôt, puis choisissez un mot de passe pour la base, un secret de signature, et l'adresse et le mot de passe du premier administrateur."
+        },
+        {
+          "title": "Démarrez l'ensemble",
+          "body": "Une commande lance le serveur, l'application web et un Postgres pour eux. Le premier démarrage construit l'image, ce qui prend quelques minutes.",
+          "command": "docker compose -f deploy/docker-compose.yml up -d --build"
+        },
+        {
+          "title": "Connectez-vous",
+          "body": "Ouvrez http://localhost:3001, connectez-vous avec cet administrateur et ajoutez les autres comptes."
         }
       ]
     }

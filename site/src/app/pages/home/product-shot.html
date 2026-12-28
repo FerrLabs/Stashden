@@ -1,0 +1,31 @@
+<picture>
+  @if (narrow(); as phone) {
+    <source
+      media="(max-width: 40rem) and (prefers-color-scheme: dark)"
+      [attr.srcset]="phone.dark"
+      [attr.width]="phone.width"
+      [attr.height]="phone.height"
+    />
+    <source
+      media="(max-width: 40rem)"
+      [attr.srcset]="phone.light"
+      [attr.width]="phone.width"
+      [attr.height]="phone.height"
+    />
+  }
+  <source
+    media="(prefers-color-scheme: dark)"
+    [attr.srcset]="shot().dark"
+    [attr.width]="shot().width"
+    [attr.height]="shot().height"
+  />
+  <img
+    [attr.loading]="priority() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    decoding="async"
+    [attr.width]="shot().width"
+    [attr.height]="shot().height"
+    [src]="shot().light"
+    [alt]="alt()"
+  />
+</picture>
