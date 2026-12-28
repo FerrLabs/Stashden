@@ -4,6 +4,13 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.3] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update rust crate quick-xml to 0.43 (#676)
+- fix(deps): update rust crate tray-icon to 0.29 (#679)
+
 ## [0.64.2] - 2026-12-28
 
 ### Bug Fixes
