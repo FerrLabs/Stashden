@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.4] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @fontsource-variable/fraunces to v6 (#697)
+
 ## [0.64.3] - 2026-12-28
 
 ### Bug Fixes
