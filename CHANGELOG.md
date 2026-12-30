@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.6] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update rust crate gpui-kit to v1 (#665)
+
 ## [0.64.5] - 2026-12-30
 
 ### Bug Fixes
