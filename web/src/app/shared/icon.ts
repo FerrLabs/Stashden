@@ -9,7 +9,8 @@ export type IconName =
   | 'rename'
   | 'trash'
   | 'chevron-down'
-  | 'close';
+  | 'close'
+  | 'translate';
 
 @Component({
   selector: 'rx-icon',

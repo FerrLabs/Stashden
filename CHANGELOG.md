@@ -4,6 +4,37 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.4] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @fontsource-variable/fraunces to v6 (#697)
+
+## [0.64.3] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update rust crate quick-xml to 0.43 (#676)
+- fix(deps): update rust crate tray-icon to 0.29 (#679)
+
+## [0.64.2] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/archtest to ^0.1.2 (#690)
+
+## [0.64.1] - 2026-12-26
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/archtest to ^0.1.1 (#683)
+
+## [0.64.0] - 2026-12-26
+
+### Features
+
+- feat: open the language choices from a translate icon (#682)
+
 ## [0.63.2] - 2026-12-12
 
 ### Bug Fixes

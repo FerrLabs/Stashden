@@ -26,12 +26,55 @@
       >
     </nav>
 
-    <a
+    <div
+      #picker
       class="language"
-      [routerLink]="localisation.alternateUrl()"
-      [attr.lang]="localisation.alternateLocale()"
-      [attr.hreflang]="localisation.alternateLocale()"
-      >{{ chrome().languageSwitch }}</a
+      (keydown.escape)="choices.dismiss()"
+      (focusout)="choices.closeUnlessInside($event.relatedTarget)"
     >
+      <button
+        #trigger
+        type="button"
+        class="language-trigger"
+        [attr.aria-expanded]="choices.open()"
+        aria-controls="site-languages"
+        [attr.aria-label]="chrome().languageCurrent"
+        [title]="chrome().languageCurrent"
+        (click)="choices.toggle()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m5 8 6 6" />
+          <path d="m4 14 6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="m22 22-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+      </button>
+      <ul id="site-languages" class="language-menu" [hidden]="!choices.open()">
+        @for (language of localisation.languages(); track language.locale) {
+          <li>
+            <a
+              [routerLink]="language.url"
+              [attr.lang]="language.locale"
+              [attr.hreflang]="language.locale"
+              [attr.aria-current]="language.current ? 'true' : null"
+              (click)="choices.dismiss()"
+              >{{ language.name }}</a
+            >
+          </li>
+        }
+      </ul>
+    </div>
   </div>
 </header>
