@@ -16,6 +16,23 @@ Your files, on hardware you own, under the AGPL.
 
 </div>
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/files-dark.webp">
+  <img src="docs/screenshots/files-light.webp" alt="Stashden file browser listing folders and files with their size and date, above buttons to search, share, open the trash, create a folder and upload">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sharing-dark.webp">
+  <img src="docs/screenshots/sharing-light.webp" alt="Dialog sharing the folder Garden plans with other accounts, one that can view only and one that can edit, with a second tab for sharing by link">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/accounts-dark.webp">
+  <img src="docs/screenshots/accounts-light.webp" alt="Administrator page listing accounts with their role and storage used, and actions to set a quota, reset a password, unlock, disable or delete">
+</picture>
+
 ## Formerly RoxyCloud
 
 The project was called RoxyCloud until version 0.32 ([#188](https://github.com/FerrLabs/Stashden/issues/188)).
