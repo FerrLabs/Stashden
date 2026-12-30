@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.7] - 2026-12-30
+
+### Refactoring
+
+- refactor(web): declare english message keys by namespace (#702)
+
 ## [0.64.6] - 2026-12-30
 
 ### Bug Fixes
