@@ -20,6 +20,7 @@ export const shell = {
   'signIn.invalid': 'Wrong email or password.',
 
   'language.label': 'Language',
+  'language.current': 'Language: {name}',
 
   'menu.displayName': 'Change display name',
   'menu.password': 'Change password',

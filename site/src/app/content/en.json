@@ -8,7 +8,7 @@
       "api": "API"
     },
     "languageName": "English",
-    "languageSwitch": "Lire en français",
+    "languageCurrent": "Language: English",
     "footer": {
       "tagline": "Self-hosted file storage in Rust.",
       "linksLabel": "Project links",
