@@ -68,13 +68,17 @@ fn reveal(cx: &mut App) {
         });
         cx.new(|cx| Workspace::new(desktop, window, cx))
     });
-    match opened {
-        Ok((handle, _)) => cx.global_mut::<MainWindow>().open = Some(handle),
-        Err(error) => {
-            log::record(&format!("the Stashden window did not open: {error}"));
-            cx.quit();
-        }
-    }
+    cx.spawn(async move |cx| {
+        let opened = opened.await;
+        cx.update(|cx| match opened {
+            Ok((handle, _)) => cx.global_mut::<MainWindow>().open = Some(handle),
+            Err(error) => {
+                log::record(&format!("the Stashden window did not open: {error}"));
+                cx.quit();
+            }
+        });
+    })
+    .detach();
 }
 
 fn follow_tray(tray: tray::Tray, cx: &mut App) {
