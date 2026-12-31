@@ -103,7 +103,8 @@ Another ingress controller names these differently, but needs the same four thin
 ## Windows Explorer
 
 Over HTTPS, "Map network drive" with the `https://` address, the account's email and an app password
-works. Two defaults of the Windows WebDAV client get in the way on larger setups:
+works, as [WebDAV and clients](webdav-and-clients.md) describes. Two defaults of the Windows WebDAV
+client get in the way on larger setups:
 
 - `BasicAuthLevel` under `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters` is 1 by
   default, which allows Basic auth over TLS only. That is the setting you want. Do not set it to 2 to

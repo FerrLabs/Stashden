@@ -11,10 +11,18 @@ and the chart runs it in an init container.
 1. Take a backup, the database first and the blobs after it, as in
    [backup-and-restore.md](backup-and-restore.md). Migrations only move forward. There is no down
    migration, and the way back from a release that did something you did not want is the backup.
-2. Run `stashden-api migrate` with the new image, for example `docker compose run --rm migrate`.
-   Then stop the old server and start the new one. Run a single instance: the local blob store is a
-   directory, and two servers sweeping and counting the same one corrupt each other's reference
-   counts. With the chart, `Recreate` does the stop-then-start for you.
+2. Run `stashden-api migrate` with the new image, then stop the old server and start the new one. With
+   the compose file, build the new image first:
+
+   ```bash
+   docker compose -f deploy/docker-compose.yml build
+   docker compose -f deploy/docker-compose.yml run --rm migrate
+   docker compose -f deploy/docker-compose.yml up -d
+   ```
+
+   Add your override file with a second `-f` if you have one, as [Install](install.md) explains. Run a
+   single instance: the local blob store is a directory, and two servers sweeping and counting the
+   same one corrupt each other's reference counts. With the chart, `Recreate` does the stop-then-start for you.
 3. Read the output of `migrate`. A migration that fails stops it, and the database is left as it was
    before that one migration, since each runs in its own transaction. A server started on a schema
    that is behind exits and names the pending versions.
@@ -33,6 +41,8 @@ a newer release has migrated has to go back to the backup taken before it.
 These are the ones worth reading about before the upgrade. Everything else in a release is in its
 notes on the releases page.
 
+- **0.57.0: the server no longer migrates at startup.** Run `stashden-api migrate` before starting the
+  new version. The compose file and the chart do it for you, a deployment of your own has to add it.
 - **0.36.0: sessions can be revoked.** Session tokens now name a row in a `sessions` table, and a
   token without one is refused, so everybody signs in once more after the upgrade. Signing out, a
   password change, an administrator's reset and disabling an account end the sessions at once. The

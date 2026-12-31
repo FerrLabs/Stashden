@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - 'docs/**'
       - 'pnpm-lock.yaml'
       - '.github/workflows/site-image.yml'
   workflow_call:

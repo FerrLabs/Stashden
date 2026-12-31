@@ -12,7 +12,7 @@ Your files, on hardware you own, under the AGPL.
 [![License](https://img.shields.io/github/license/FerrLabs/Stashden)](LICENSE)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/en/v1.0.0/)
 
-[Architecture](ARCHITECTURE.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md) | [FerrLabs](https://github.com/FerrLabs)
+[Documentation](#documentation) | [Architecture](ARCHITECTURE.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md) | [FerrLabs](https://github.com/FerrLabs)
 
 </div>
 
@@ -32,6 +32,16 @@ Your files, on hardware you own, under the AGPL.
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/accounts-dark.webp">
   <img src="docs/screenshots/accounts-light.webp" alt="Administrator page listing accounts with their role and storage used, and actions to set a quota, reset a password, unlock, disable or delete">
 </picture>
+
+## Documentation
+
+- [Install](docs/install.md): Docker Compose, Helm, configuration, health checks
+- [First login and accounts](docs/first-login-and-accounts.md): administrator, roles, quotas, app passwords, identity provider
+- [Files and sharing](docs/files-and-sharing.md): upload, versions, trash, links and shares
+- [WebDAV and clients](docs/webdav-and-clients.md): WebDAV, desktop app, command line, sync
+- [TLS and a reverse proxy](docs/reverse-proxy-and-tls.md)
+- [Backing up and restoring](docs/backup-and-restore.md)
+- [Upgrading](docs/upgrading.md)
 
 ## Formerly RoxyCloud
 
@@ -98,7 +108,7 @@ app/        the desktop app, a native GPUI client over crates/client
 web/        Angular app for the browser
 site/       Angular marketing and documentation site, prerendered
 deploy/     Dockerfile, compose file, Helm chart
-docs/       backup, upgrade and reverse proxy guides
+docs/       user guides: install, accounts, files, clients, backup, upgrade, reverse proxy
 ```
 
 ## Installing the desktop app

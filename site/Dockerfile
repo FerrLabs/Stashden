@@ -7,6 +7,7 @@ COPY site/package.json site/
 RUN pnpm install --frozen-lockfile --filter @stashden/site...
 COPY tsconfig.base.json ./
 COPY site site
+COPY docs docs
 RUN pnpm --filter @stashden/site build
 
 FROM docker.io/nginxinc/nginx-unprivileged:alpine

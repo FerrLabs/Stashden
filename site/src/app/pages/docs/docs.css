@@ -1,0 +1,9 @@
+.english-only {
+  margin: 0 0 2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent-rule);
+  border-radius: var(--radius);
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-size: 0.95rem;
+}

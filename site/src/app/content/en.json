@@ -5,6 +5,7 @@
       "label": "Main",
       "overview": "Overview",
       "install": "Install",
+      "docs": "Docs",
       "api": "API"
     },
     "languageName": "English",
@@ -16,6 +17,10 @@
       "source": "Source",
       "parent": "A FerrLabs project"
     }
+  },
+  "docs": {
+    "titleSuffix": "Stashden docs",
+    "englishOnly": ""
   },
   "home": {
     "documentTitle": "Stashden, self-hosted file storage in Rust",

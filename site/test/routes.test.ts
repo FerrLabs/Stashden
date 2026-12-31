@@ -14,12 +14,24 @@ function page(name: string) {
   return Component({ selector: 'rx-page', template: '{{ shown }}' })(Page) ?? Page;
 }
 
-const routes = siteRoutes({
-  home: page('home'),
-  install: page('install'),
-  api: page('api'),
-  notFound: page('notFound'),
-});
+function docPage() {
+  class DocPage {
+    private readonly route = inject(ActivatedRoute).snapshot;
+    readonly shown = `docs/${this.route.paramMap.get('slug')}:${this.route.data['locale']}`;
+  }
+  return Component({ selector: 'rx-page', template: '{{ shown }}' })(DocPage) ?? DocPage;
+}
+
+const routes = siteRoutes(
+  {
+    home: page('home'),
+    install: page('install'),
+    api: page('api'),
+    notFound: page('notFound'),
+    docs: () => Promise.resolve(docPage()),
+  },
+  ['install', 'upgrading'],
+);
 
 const Root = Component({
   selector: 'rx-root',
@@ -61,4 +73,29 @@ test('an unknown address renders the not found page in its language', async () =
   for (const url of ['/fr/nope', '/fr/install/nope']) {
     assert.equal(await shownAt(url), 'notFound:fr', url);
   }
+});
+
+test('each doc page renders in its language', async () => {
+  const expected = {
+    '/docs/install': 'docs/install:en',
+    '/docs/upgrading': 'docs/upgrading:en',
+    '/docs/upgrading/': 'docs/upgrading:en',
+    '/fr/docs/install': 'docs/install:fr',
+    '/fr/docs/upgrading': 'docs/upgrading:fr',
+  };
+  for (const [url, shown] of Object.entries(expected)) {
+    assert.equal(await shownAt(url), shown, url);
+  }
+});
+
+test('the docs address leads to the first doc page', async () => {
+  assert.equal(await shownAt('/docs'), 'docs/install:en');
+  assert.equal(await shownAt('/fr/docs'), 'docs/install:fr');
+});
+
+test('an unknown doc page renders the not found page in its language', async () => {
+  for (const url of ['/docs/nope', '/docs/install/nope', '/docs/screenshots']) {
+    assert.equal(await shownAt(url), 'notFound:en', url);
+  }
+  assert.equal(await shownAt('/fr/docs/nope'), 'notFound:fr');
 });
