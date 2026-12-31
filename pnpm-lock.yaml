@@ -209,8 +209,8 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-ng':
-        specifier: ^2.8.3
-        version: 2.8.3(61ed156c12176c878d24584afde03c24)
+        specifier: ^2.8.4
+        version: 2.8.4(61ed156c12176c878d24584afde03c24)
       '@fontsource-variable/fraunces':
         specifier: ^6.0.0
         version: 6.0.2
@@ -719,8 +719,8 @@ packages:
       '@angular/core':
         optional: true
 
-  '@ferrlabs/ui-ng@2.8.3':
-    resolution: {integrity: sha512-+O5MM7tZ/Rdu75mT2hYzYzl3yXAOrG+8M0Y+S80IzmMuNa3TQV5JhO4Oh2cfd3lj14etp6CFHwY1/VIl8idbgA==}
+  '@ferrlabs/ui-ng@2.8.4':
+    resolution: {integrity: sha512-4GdPABK+HVXMFjxSHiHYXgO93A5T0ETvV8ZH5aOJcKV6eVsZ4rVoxOi/GIVOUfEnRFivjcr1Rt5Z9ZuvhfU54w==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
@@ -3189,7 +3189,7 @@ snapshots:
     optionalDependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
 
-  '@ferrlabs/ui-ng@2.8.3(61ed156c12176c878d24584afde03c24)':
+  '@ferrlabs/ui-ng@2.8.4(61ed156c12176c878d24584afde03c24)':
     dependencies:
       '@angular/cdk': 22.3.6(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
