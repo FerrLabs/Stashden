@@ -1,49 +1,138 @@
 <section class="hero">
-  <h1>{{ content.heading }}</h1>
-  <p class="lead">{{ content.lead }}</p>
+  <div class="band">
+    <div class="inner">
+      <h1>{{ content.hero.heading }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
 
-  <p class="actions">
-    <a class="button primary" [routerLink]="installUrl">{{
-      content.install
-    }}</a>
-    <a class="button" [href]="sourceUrl" rel="noreferrer">{{ content.source }}</a>
-  </p>
-</section>
-
-<section class="status">
-  <h2>{{ content.status.heading }}</h2>
-  <p class="lead">{{ content.status.lead }}</p>
-
-  <div class="columns">
-    <div class="column shipped">
-      <h3>{{ content.status.shippedHeading }}</h3>
-      <ul>
-        @for (item of content.status.shipped; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
+      <p class="actions">
+        <a class="button primary" [routerLink]="installUrl">{{ content.install }}</a>
+        <a class="quiet" [href]="sourceUrl" rel="noreferrer">{{ content.source }}</a>
+      </p>
+      <p class="licence">{{ content.hero.licence }}</p>
     </div>
+  </div>
 
-    <div class="column planned">
-      <h3>{{ content.status.plannedHeading }}</h3>
-      <ul>
-        @for (item of content.status.planned; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
+  <div class="band shelf">
+    <div class="inner">
+      <rx-product-shot
+        class="window"
+        [shot]="browser"
+        [narrow]="browserPhone"
+        [alt]="content.hero.alt"
+        priority
+      />
     </div>
   </div>
 </section>
 
-<section class="design">
-  <h2>{{ content.design.heading }}</h2>
+<section class="band features" aria-labelledby="features-heading">
+  <div class="inner">
+    <h2 id="features-heading">{{ content.features.heading }}</h2>
 
-  <div class="grid">
-    @for (item of content.design.items; track item.title) {
-      <article>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.body }}</p>
+    @for (feature of features; track feature.title) {
+      <article class="feature">
+        <div class="words">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.body }}</p>
+        </div>
+        <rx-product-shot class="stage" [shot]="feature.shot" [alt]="feature.alt" />
       </article>
     }
+  </div>
+</section>
+
+<section class="band clients" aria-labelledby="clients-heading">
+  <div class="inner ruled split">
+    <div class="aside">
+      <h2 id="clients-heading">{{ content.clients.heading }}</h2>
+      <p class="lead">{{ content.clients.lead }}</p>
+    </div>
+
+    <div>
+      <dl class="ledger">
+        @for (item of content.clients.items; track item.title) {
+          <div class="entry">
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.body }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="more">
+        <a class="quiet" [routerLink]="apiUrl">{{ content.clients.api }}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band running" aria-labelledby="running-heading">
+  <div class="inner ruled">
+    <div class="aside">
+      <h2 id="running-heading">{{ content.running.heading }}</h2>
+      <p class="lead">{{ content.running.lead }}</p>
+    </div>
+
+    <div class="operations">
+      <ul class="facts" role="list">
+        @for (item of content.running.items; track item.title) {
+          <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </li>
+        }
+      </ul>
+      <rx-product-shot class="stage" [shot]="accounts" [alt]="content.running.alt" />
+    </div>
+  </div>
+</section>
+
+<section class="band status" aria-labelledby="status-heading">
+  <div class="inner ruled split">
+    <div class="aside">
+      <h2 id="status-heading">{{ content.status.heading }}</h2>
+      <p class="lead">{{ content.status.lead }}</p>
+    </div>
+
+    <div class="limits">
+      <div>
+        <h3>{{ content.status.missingHeading }}</h3>
+        <ul role="list">
+          @for (item of content.status.missing; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>{{ content.status.omittedHeading }}</h3>
+        <ul role="list">
+          @for (item of content.status.omitted; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band start" aria-labelledby="start-heading">
+  <div class="inner">
+    <h2 id="start-heading">{{ content.start.heading }}</h2>
+    <p class="lead">{{ content.start.lead }}</p>
+
+    <ol class="steps" role="list">
+      @for (step of content.start.steps; track step.title) {
+        <li>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.body }}</p>
+          @if (step.command; as command) {
+            <code translate="no">{{ command }}</code>
+          }
+        </li>
+      }
+    </ol>
+
+    <p class="actions">
+      <a class="button primary" [routerLink]="installUrl">{{ content.install }}</a>
+      <a class="quiet" [href]="sourceUrl" rel="noreferrer">{{ content.source }}</a>
+    </p>
   </div>
 </section>

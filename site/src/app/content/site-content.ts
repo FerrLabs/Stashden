@@ -27,22 +27,37 @@ export type Chrome = {
   };
 };
 
+export type Pictured = Named & {
+  alt: string;
+};
+
+export type Step = Named & {
+  command?: string;
+};
+
 export type HomeContent = {
   documentTitle: string;
   description: string;
-  heading: string;
-  lead: string;
   install: string;
   source: string;
+  hero: { heading: string; lead: string; licence: string; alt: string };
+  features: {
+    heading: string;
+    preview: Pictured;
+    share: Pictured;
+    versions: Pictured;
+  };
+  clients: { heading: string; lead: string; items: Named[]; api: string };
+  running: { heading: string; lead: string; items: Named[]; alt: string };
   status: {
     heading: string;
     lead: string;
-    shippedHeading: string;
-    shipped: string[];
-    plannedHeading: string;
-    planned: string[];
+    missingHeading: string;
+    missing: string[];
+    omittedHeading: string;
+    omitted: string[];
   };
-  design: { heading: string; items: Named[] };
+  start: { heading: string; lead: string; steps: Step[] };
 };
 
 export type InstallContent = {
