@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.65.0] - 2026-12-31
+
+### Features
+
+- feat(site): rebuild the homepage around real product screenshots (#700)
+
 ## [0.64.7] - 2026-12-30
 
 ### Refactoring
