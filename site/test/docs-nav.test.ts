@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { docsNav, localiseDocLinks } from '../src/app/docs/docs-nav.ts';
+import { docsNav } from '../src/app/docs/docs-nav.ts';
 
-const doc = (slug: string, title: string) => ({ slug, title, description: '', html: '' });
+const doc = (slug: string, title: string) => ({ slug, title, description: '', component: class {} });
 
 test('the navigation keeps the order of the sections and labels pages by their title', () => {
   const nav = docsNav(
@@ -22,13 +22,4 @@ test('the navigation keeps the order of the sections and labels pages by their t
       ],
     },
   ]);
-});
-
-test('links between pages stay in the language of the reader', () => {
-  const html = '<a href="/docs/upgrading#x">a</a><img src="/docs/screenshots/a.webp"><a href="/install">b</a>';
-  assert.equal(localiseDocLinks(html, '/docs'), html);
-  assert.equal(
-    localiseDocLinks(html, '/fr/docs'),
-    '<a href="/fr/docs/upgrading#x">a</a><img src="/docs/screenshots/a.webp"><a href="/install">b</a>',
-  );
 });

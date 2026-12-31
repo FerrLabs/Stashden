@@ -119,3 +119,34 @@ test('the pages a rendered page links to are listed without their anchors', () =
     ['upgrading', 'install'],
   );
 });
+
+test('a link keeps balanced parentheses out of the description', () => {
+  assert.equal(
+    description('# Page\n\nRead [the spec](https://example.com/WebDAV_(protocol)) first.\n'),
+    'Read the spec first.',
+  );
+});
+
+test('a title may be padded with tabs or spaces', () => {
+  assert.equal(title('#\t  Padded title\n\nBody.'), 'Padded title');
+  assert.throws(() => title('#   \n\nBody.'), /needs a "# Title" line/);
+});
+
+test('an image written as HTML keeps its own width and its closing form', () => {
+  const images = [
+    '<p>',
+    '<img src="screenshots/files-light.webp" alt="Kept" width="10">',
+    '<img src="screenshots/files-light.webp" alt="Closed" />',
+    '</p>',
+  ].join('\n');
+  const { html } = render(`# Page\n\nIntro.\n\n${images}\n`, options);
+  assert.match(html, /<img src="\/docs\/screenshots\/files-light\.webp" alt="Kept" width="10">/);
+  assert.match(html, /alt="Closed" width="1800" height="1053" loading="lazy" decoding="async" \/>/);
+});
+
+test('hostile input is rendered without backtracking', { timeout: 5_000 }, () => {
+  const size = 50_000;
+  assert.throws(() => title(`#${' '.repeat(size)}`), /needs a "# Title" line/);
+  description(`# Page\n\n${'['.repeat(size)}${'[a]('.repeat(size)}\n`);
+  render(`# Page\n\nIntro.\n\n<div>${'<img '.repeat(size)}</div>\n`, options);
+});

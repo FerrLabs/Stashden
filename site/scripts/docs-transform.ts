@@ -17,7 +17,7 @@ export type RenderedDoc = {
 
 const DESCRIPTION_LIMIT = 160;
 const DESCRIPTION_FLOOR = 70;
-const HEADING = /^#\s+(.+)$/m;
+const HEADING = /^#[ \t]+(\S.*)$/m;
 const FENCE = /(^```[\s\S]*?^```$)/m;
 
 export function title(markdown: string): string {
@@ -28,7 +28,7 @@ export function title(markdown: string): string {
 
 function plain(text: string): string {
   return text
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/!?\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\s+/g, ' ')
@@ -133,6 +133,13 @@ function candidates(srcset: string, repository: string): string {
     .join(', ');
 }
 
+function lazyImage(tag: string, options: RenderOptions): string {
+  const src = /\bsrc="([^"]+)"/.exec(tag)?.[1];
+  if (!src || /\bwidth=/.test(tag)) return tag;
+  const open = tag.slice(0, tag.endsWith('/>') ? -2 : -1).trimEnd();
+  return `${open}${sized(src, options)} loading="lazy" decoding="async"${tag.slice(open.length)}`;
+}
+
 function rawHtml(html: string, options: RenderOptions): string {
   return html
     .replace(/\b(src|href)="([^"]+)"/g, (_, name: string, url: string) => {
@@ -141,9 +148,7 @@ function rawHtml(html: string, options: RenderOptions): string {
     .replace(/\bsrcset="([^"]+)"/g, (_, srcset: string) => {
       return `srcset="${candidates(srcset, options.repository)}"`;
     })
-    .replace(/<img\b(?![^>]*\bwidth=)[^>]*\bsrc="([^"]+)"[^>]*?(?=\s*\/?>)/g, (tag, src: string) => {
-      return `${tag}${sized(src, options)} loading="lazy" decoding="async"`;
-    });
+    .replace(/<img\b[^<>]*>/g, (tag) => lazyImage(tag, options));
 }
 
 function renderer(options: RenderOptions): Marked {

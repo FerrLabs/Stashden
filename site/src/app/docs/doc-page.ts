@@ -1,6 +1,8 @@
+import type { Type } from '@angular/core';
+
 export type DocPage = {
   readonly slug: string;
   readonly title: string;
   readonly description: string;
-  readonly html: string;
+  readonly component: Type<unknown>;
 };

@@ -12,7 +12,3 @@ export function docsNav(
     items: section.slugs.map((slug) => ({ slug, label: titles.get(slug) ?? slug })),
   }));
 }
-
-export function localiseDocLinks(html: string, base: string): string {
-  return base === '/docs' ? html : html.replaceAll('href="/docs/', `href="${base}/`);
-}

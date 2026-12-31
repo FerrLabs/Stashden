@@ -344,6 +344,8 @@ The documentation at `/docs` is the Markdown in `docs/`, which stays the only co
 `site/scripts/sync-docs.ts` runs before `dev`, `build`, `lint` and `test`: it renders each page to
 HTML, turns links between pages into routes and links to other files into GitHub URLs, copies
 `docs/screenshots/`, and writes the result to `site/src/app/docs/generated/`, which git ignores.
+Each page becomes a standalone component whose template is that HTML, with `{`, `}` and `@` escaped,
+so Angular compiles it at build time and nothing bypasses its sanitizer at run time.
 `site/src/app/docs/sections.ts` lists the pages in navigation order, and the script fails when that
 list and `docs/` disagree or when a page links to one that does not exist. The pages are English
 only: `/fr/docs/...` shows the same text inside the French chrome.
