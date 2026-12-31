@@ -1,0 +1,9 @@
+<flr-docs-layout [nav]="nav" [lang]="locale" [slug]="page.slug">
+  @if (content.englishOnly) {
+    <p class="english-only">{{ content.englishOnly }}</p>
+  }
+  <div lang="en">
+    <h1>{{ page.title }}</h1>
+    <div [innerHTML]="body"></div>
+  </div>
+</flr-docs-layout>

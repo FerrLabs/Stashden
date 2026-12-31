@@ -26,10 +26,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/app/docs/generated/screenshots",
+                "output": "docs/screenshots"
               }
             ],
             "styles": [
               "@fontsource-variable/fraunces/wght.css",
+              "@ferrlabs/ui-ng/docs/styles.css",
               "src/styles.css"
             ],
             "define": {

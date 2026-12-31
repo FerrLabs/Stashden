@@ -15,7 +15,7 @@ export type TableContent = {
 
 export type Chrome = {
   skipToContent: string;
-  nav: { label: string; overview: string; install: string; api: string };
+  nav: { label: string; overview: string; install: string; docs: string; api: string };
   languageName: string;
   languageCurrent: string;
   footer: {
@@ -92,8 +92,14 @@ export type NotFoundContent = {
   home: string;
 };
 
+export type DocsContent = {
+  titleSuffix: string;
+  englishOnly: string;
+};
+
 export type SiteContent = {
   chrome: Chrome;
+  docs: DocsContent;
   home: HomeContent;
   install: InstallContent;
   api: ApiContent;

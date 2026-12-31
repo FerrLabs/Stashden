@@ -9,3 +9,4 @@ out-tsc/
 .env.*
 !.env.example
 web/coverage/
+site/src/app/docs/generated/

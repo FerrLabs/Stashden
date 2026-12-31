@@ -4,5 +4,8 @@
     "src/app/pages/api/api.ts -> src/app/layout/doc-table.ts",
     "src/app/pages/install/install.ts -> src/app/layout/code-block.ts",
     "src/app/pages/install/install.ts -> src/app/layout/doc-table.ts"
+  ],
+  "ui-ng-first": [
+    "src/app/layout/site-footer.ts: SiteFooter duplicates SiteFooterComponent"
   ]
 }

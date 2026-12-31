@@ -5,6 +5,7 @@
       "label": "Principale",
       "overview": "Présentation",
       "install": "Installation",
+      "docs": "Docs",
       "api": "API"
     },
     "languageName": "Français",
@@ -16,6 +17,10 @@
       "source": "Sources",
       "parent": "Un projet FerrLabs"
     }
+  },
+  "docs": {
+    "titleSuffix": "Documentation Stashden",
+    "englishOnly": "La documentation est disponible en anglais uniquement."
   },
   "home": {
     "documentTitle": "Stashden, stockage de fichiers auto-hébergé en Rust",

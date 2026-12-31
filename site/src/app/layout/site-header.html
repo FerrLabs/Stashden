@@ -18,6 +18,12 @@
         >{{ chrome().nav.install }}</a
       >
       <a
+        [routerLink]="localisation.link('/docs')"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        >{{ chrome().nav.docs }}</a
+      >
+      <a
         [routerLink]="localisation.link('/api')"
         routerLinkActive="current"
         ariaCurrentWhenActive="page"

@@ -6,5 +6,5 @@
     "types": ["node"]
   },
   "files": [],
-  "include": ["test/**/*.ts", "src/build-constants.d.ts"]
+  "include": ["test/**/*.ts", "scripts/**/*.ts", "src/build-constants.d.ts"]
 }
