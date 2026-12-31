@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.66.0] - 2026-12-31
+
+### Features
+
+- feat(site): add user documentation at /docs (#712)
+
 ## [0.65.0] - 2026-12-31
 
 ### Features
