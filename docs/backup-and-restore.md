@@ -27,7 +27,9 @@ been unreferenced for `BLOB_GRACE_PERIOD_SECONDS` (24 hours by default). A blob 
 at can only be deleted once the file has been removed after the dump, and then left for the whole
 grace period. So a backup whose blob copy finishes within the grace period of its dump is safe. If
 the copy can take longer, or the grace period is short, set `BLOB_SWEEP_INTERVAL_SECONDS=0` and
-restart the server for the length of the backup.
+restart the server for the length of the backup. The compose file does not pass that variable through,
+so set it in an override file, as in [Install](install.md#settings-the-compose-file-does-not-pass).
+With the chart it is `config.blobSweepIntervalSeconds`.
 
 ## Docker Compose
 
@@ -77,8 +79,8 @@ stashden-api check --repair           # also correct counts and usage
 ```
 
 Run it where the server's environment is set, so with the compose file
-`docker compose exec api stashden-api check`. It reads the same `DATABASE_URL` and blob settings the
-server does.
+`docker compose -f deploy/docker-compose.yml exec api stashden-api check`. It reads the same
+`DATABASE_URL` and blob settings the server does.
 
 It reports four things:
 

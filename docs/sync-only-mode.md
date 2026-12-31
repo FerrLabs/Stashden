@@ -1,5 +1,7 @@
 # A sync-only mode, where the server stores nothing
 
+Design note: Stashden has no sync-only mode today, and this page records what one would take.
+
 This answers the RFC in #34, which asked whether "a device is a peer, and the server is a peer that
 happens to be always on" survives contact with the code, and said it was blocked on #21 landing.
 
@@ -15,16 +17,19 @@ The RFC worried this might be a second product. It is not, and the evidence is i
 pub trait Transport {
     type Error: std::error::Error + Send + Sync + 'static;
     fn snapshot(&self) -> impl Future<Output = Result<Snapshot, Self::Error>> + Send;
+    fn fingerprint(&self) -> ...;
     fn download_to(&self, path: &RelPath, destination: &Path) -> ...;
-    fn upload_from(&self, path: &RelPath, source: &Path) -> ...;
+    fn upload_from(&self, path: &RelPath, source: &Path, expect: &Expect) -> ...;
     fn remove(&self, path: &RelPath) -> ...;
+    fn create_directory(&self, path: &RelPath) -> ...;
+    fn held(&self) -> ...;
 }
 ```
 
 The reconciler does not speak REST. `reconcile(local, remote, base, now)` in `sync/plan.rs` takes
 three snapshots and answers a plan, and the engine drives that plan through a `Transport`. A peer is
-a second implementation of four methods. Nothing in the reconciler names a server, a session token,
-or an HTTP status.
+a second implementation of this trait (`fingerprint` has a default). Nothing in the reconciler names a
+server, a session token, or an HTTP status.
 
 That is the answer to the RFC's blocking question: **a variation, not a rewrite.**
 
