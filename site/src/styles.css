@@ -31,6 +31,12 @@
   --paper-card: var(--surface);
   --paper-card-rule: var(--rule);
   --paper-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-muted);
+  --color-ink-3: var(--ink-muted);
+  --color-paper-2: var(--rule-soft);
+  --color-card: var(--surface);
+  --color-card-rule: var(--rule);
   --accent-soft: var(--accent-wash);
   --accent-strong: var(--accent-hover);
   --font-display: var(--display);

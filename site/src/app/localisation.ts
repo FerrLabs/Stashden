@@ -5,7 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CONTENT } from './content/content';
-import { LOCALES, anchorOn, localeOf, withLocale, withoutLocale } from './content/locale';
+import { alternatesOf, anchorOn, localeOf, translationsOf, withLocale } from './content/locale';
 
 @Injectable({ providedIn: 'root' })
 export class Localisation {
@@ -25,14 +25,7 @@ export class Localisation {
 
   readonly locale = computed(() => localeOf(this.url()));
   readonly content = computed(() => CONTENT[this.locale()]);
-  readonly languages = computed(() =>
-    LOCALES.map((locale) => ({
-      locale,
-      name: CONTENT[locale].chrome.languageName,
-      url: withLocale(locale, withoutLocale(this.url())),
-      current: locale === this.locale(),
-    })),
-  );
+  readonly translations = computed(() => translationsOf(this.url()));
   readonly contentAnchor = computed(() => anchorOn(this.url(), 'content'));
 
   constructor() {
@@ -40,6 +33,19 @@ export class Localisation {
     effect(() => {
       this.document.documentElement.lang = this.locale();
     });
+    effect(() => this.linkAlternates());
+  }
+
+  private linkAlternates(): void {
+    const head = this.document.head;
+    for (const { hreflang, href } of alternatesOf(this.url())) {
+      const link =
+        head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`) ??
+        head.appendChild(this.document.createElement('link'));
+      link.rel = 'alternate';
+      link.hreflang = hreflang;
+      link.setAttribute('href', href);
+    }
   }
 
   link(path: string): string {
