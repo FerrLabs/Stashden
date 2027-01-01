@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.67.1] - 2027-01-01
+
+### Bug Fixes
+
+- fix(site): keep the document when switching language (#723)
+
 ## [0.67.0] - 2027-01-01
 
 ### Features
