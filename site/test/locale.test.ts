@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { anchorOn, localeOf, withLocale, withoutLocale } from '../src/app/content/locale.ts';
+import {
+  alternatesOf,
+  anchorOn,
+  localeOf,
+  translationsOf,
+  withLocale,
+  withoutLocale,
+} from '../src/app/content/locale.ts';
 
 test('a query or fragment does not change the locale of a page', () => {
   for (const url of ['/fr', '/fr?utm=1', '/fr#content', '/fr/install?x=1#content']) {
@@ -25,4 +32,25 @@ test('an in-page anchor stays on the current page despite the base href', () => 
   assert.equal(target('/fr/api?x=1'), 'https://site.test/fr/api?x=1#content');
   assert.equal(target('/install#content'), 'https://site.test/install#content');
   assert.equal(target('/'), 'https://site.test/#content');
+});
+
+test('every language of a page is offered, on the same page', () => {
+  assert.deepEqual(translationsOf('/fr/docs/sharing?x=1#content'), [
+    { locale: 'en', url: '/docs/sharing' },
+    { locale: 'fr', url: '/fr/docs/sharing' },
+  ]);
+  assert.deepEqual(translationsOf('/'), [
+    { locale: 'en', url: '/' },
+    { locale: 'fr', url: '/fr' },
+  ]);
+});
+
+test('a page names its translations and a default for crawlers', () => {
+  const expected = [
+    { hreflang: 'en', href: '/install' },
+    { hreflang: 'fr', href: '/fr/install' },
+    { hreflang: 'x-default', href: '/install' },
+  ];
+  assert.deepEqual(alternatesOf('/install'), expected);
+  assert.deepEqual(alternatesOf('/fr/install?utm=1'), expected);
 });

@@ -16,8 +16,7 @@ export type TableContent = {
 export type Chrome = {
   skipToContent: string;
   nav: { label: string; overview: string; install: string; docs: string; api: string };
-  languageName: string;
-  languageCurrent: string;
+  language: string;
   footer: {
     tagline: string;
     linksLabel: string;

@@ -55,6 +55,12 @@ jobs:
           for path in / /fr/ /fr /install/ /fr/api/; do
             test "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")" = 200
           done
+          for path in / /fr/ /fr/install/; do
+            curl -fsS -o page.html "http://localhost:8080$path"
+            for language in en fr x-default; do
+              grep -q "<link rel=\"alternate\" hreflang=\"$language\"" page.html
+            done
+          done
           for path in /nope /fr/nope /missing.js; do
             test "$(curl -s -o page.html -w '%{http_code}' "http://localhost:8080$path")" = 404
             grep -q '<rx-root' page.html
