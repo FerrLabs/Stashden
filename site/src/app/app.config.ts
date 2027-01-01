@@ -1,8 +1,19 @@
-import { type ApplicationConfig, ErrorHandler, provideZonelessChangeDetection } from '@angular/core';
+import {
+  type ApplicationConfig,
+  ErrorHandler,
+  inject,
+  provideZonelessChangeDetection,
+} from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, Router, withInMemoryScrolling } from '@angular/router';
+import { SITE_LOCALE_NAVIGATE, type SiteLocaleNavigate } from '@ferrlabs/ui-ng';
 import { routes } from './app.routes';
 import { TelemetryErrorHandler } from './telemetry';
+
+function navigateWithRouter(): SiteLocaleNavigate {
+  const router = inject(Router);
+  return (url) => router.navigateByUrl(url);
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -10,5 +21,6 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'top' })),
     provideClientHydration(),
+    { provide: SITE_LOCALE_NAVIGATE, useFactory: navigateWithRouter },
   ],
 };
