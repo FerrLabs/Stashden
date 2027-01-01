@@ -138,7 +138,7 @@ jobs:
         image: postgres:17-alpine
         env:
           POSTGRES_USER: stashden
-          POSTGRES_PASSWORD: stashden
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: stashden
         ports:
           - 5432:5432
@@ -171,7 +171,7 @@ jobs:
       # slower runner without letting a hung run sit there.
       - run: cargo tarpaulin --workspace --engine llvm --out xml --skip-clean --timeout 600
         env:
-          DATABASE_URL: postgres://stashden:stashden@localhost:5432/stashden
+          DATABASE_URL: postgres://stashden@localhost:5432/stashden
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: coverage-cobertura
