@@ -58,7 +58,7 @@ jobs:
           for path in / /fr/ /fr/install/; do
             curl -fsS -o page.html "http://localhost:8080$path"
             for language in en fr x-default; do
-              grep -q "<link rel=\"alternate\" hreflang=\"$language\"" page.html
+              grep -q "<link rel=\"alternate\" hreflang=\"$language\" href=\"https://" page.html
             done
           done
           for path in /nope /fr/nope /missing.js; do

@@ -29,11 +29,16 @@ export function translationsOf(url: string): { locale: Locale; url: string }[] {
   return LOCALES.map((locale) => ({ locale, url: withLocale(locale, path) }));
 }
 
+export const SITE_ORIGIN = 'https://stashden.dev';
+
 export function alternatesOf(url: string): { hreflang: Locale | 'x-default'; href: string }[] {
-  const path = withoutLocale(url);
+  const absolute = (path: string): string => new URL(path, SITE_ORIGIN).href;
   return [
-    ...translationsOf(url).map(({ locale, url: href }) => ({ hreflang: locale, href })),
-    { hreflang: 'x-default', href: withLocale(DEFAULT_LOCALE, path) },
+    ...translationsOf(url).map(({ locale, url: path }) => ({
+      hreflang: locale,
+      href: absolute(path),
+    })),
+    { hreflang: 'x-default', href: absolute(withLocale(DEFAULT_LOCALE, withoutLocale(url))) },
   ];
 }
 

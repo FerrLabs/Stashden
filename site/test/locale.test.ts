@@ -47,10 +47,15 @@ test('every language of a page is offered, on the same page', () => {
 
 test('a page names its translations and a default for crawlers', () => {
   const expected = [
-    { hreflang: 'en', href: '/install' },
-    { hreflang: 'fr', href: '/fr/install' },
-    { hreflang: 'x-default', href: '/install' },
+    { hreflang: 'en', href: 'https://stashden.dev/install' },
+    { hreflang: 'fr', href: 'https://stashden.dev/fr/install' },
+    { hreflang: 'x-default', href: 'https://stashden.dev/install' },
   ];
   assert.deepEqual(alternatesOf('/install'), expected);
   assert.deepEqual(alternatesOf('/fr/install?utm=1'), expected);
+  assert.deepEqual(alternatesOf('/fr'), [
+    { hreflang: 'en', href: 'https://stashden.dev/' },
+    { hreflang: 'fr', href: 'https://stashden.dev/fr' },
+    { hreflang: 'x-default', href: 'https://stashden.dev/' },
+  ]);
 });
