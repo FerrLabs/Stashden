@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.67.0] - 2027-01-01
+
+### Features
+
+- feat(site): use the ui-ng language picker (#721)
+
 ## [0.66.1] - 2026-12-31
 
 ### Bug Fixes
