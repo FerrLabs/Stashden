@@ -212,8 +212,8 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-ng':
-        specifier: ^2.9.0
-        version: 2.10.0(5d6588629c63fb4281237d6a1565a88a)
+        specifier: ^2.10.1
+        version: 2.10.1(5d6588629c63fb4281237d6a1565a88a)
       '@fontsource-variable/fraunces':
         specifier: ^6.0.0
         version: 6.0.2
@@ -722,8 +722,8 @@ packages:
       '@angular/core':
         optional: true
 
-  '@ferrlabs/ui-ng@2.10.0':
-    resolution: {integrity: sha512-jUeecCl+QDXiZprdTuAtZnfD9U8HHVCo9tTYXRNBxFkMO+nZO2cu4y9cXdvKVY/ivt4+BVL8uVrOVBZfPZZNXQ==}
+  '@ferrlabs/ui-ng@2.10.1':
+    resolution: {integrity: sha512-Cb0j5SpZJ7cnScxTkR1iNhl0ph7V3CiFHVZQPkcFqaD28n3bizE+HfPzMPZbaun63sHfMnGstXhoQAyXoppx/Q==}
     peerDependencies:
       '@analogjs/router': ^3.0.0
       '@angular/cdk': ^22.0.0
@@ -3201,7 +3201,7 @@ snapshots:
     optionalDependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
 
-  '@ferrlabs/ui-ng@2.10.0(5d6588629c63fb4281237d6a1565a88a)':
+  '@ferrlabs/ui-ng@2.10.1(5d6588629c63fb4281237d6a1565a88a)':
     dependencies:
       '@angular/cdk': 22.3.6(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
