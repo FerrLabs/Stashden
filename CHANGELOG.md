@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.67.2] - 2027-01-01
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.10.1 (#724)
+
 ## [0.67.1] - 2027-01-01
 
 ### Bug Fixes
