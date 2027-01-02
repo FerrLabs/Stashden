@@ -15,7 +15,8 @@ export function localiseDocLinks(html: string, base: string): string {
 
 export function docTemplate(html: string, slug: string): string {
   const linked = localiseDocLinks(literal(html), '{{ base() }}');
-  return `${linked.replaceAll('href="#', `href="{{ base() }}/${slug}#`)}\n`;
+  const pageAnchor = `href="{{ base() }}/${slug}#`;
+  return `${linked.replaceAll('href="#', pageAnchor)}\n`;
 }
 
 function className(slug: string): string {
