@@ -4,6 +4,12 @@ All notable changes to `roxycloud` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.67.3] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): clear the new SonarQube findings (#728)
+
 ## [0.67.2] - 2027-01-01
 
 ### Bug Fixes
