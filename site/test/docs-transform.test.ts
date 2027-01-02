@@ -150,3 +150,8 @@ test('hostile input is rendered without backtracking', { timeout: 5_000 }, () =>
   description(`# Page\n\n${'['.repeat(size)}${'[a]('.repeat(size)}\n`);
   render(`# Page\n\nIntro.\n\n<div>${'<img '.repeat(size)}</div>\n`, options);
 });
+
+test('an image cannot break out of its attributes through its text or title', () => {
+  const { html } = render('# Page\n\nIntro.\n\n![a "b" <c> & d](screenshots/a.webp \'"e" & <f>\')\n', options);
+  assert.match(html, /alt="a &quot;b&quot; &lt;c> &amp; d" title="&quot;e&quot; &amp; &lt;f>"/);
+});

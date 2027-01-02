@@ -72,7 +72,7 @@
     </div>
 
     <div class="operations">
-      <ul class="facts" role="list">
+      <ul class="facts">
         @for (item of content.running.items; track item.title) {
           <li>
             <h3>{{ item.title }}</h3>
@@ -95,7 +95,7 @@
     <div class="limits">
       <div>
         <h3>{{ content.status.missingHeading }}</h3>
-        <ul role="list">
+        <ul>
           @for (item of content.status.missing; track item) {
             <li>{{ item }}</li>
           }
@@ -103,7 +103,7 @@
       </div>
       <div>
         <h3>{{ content.status.omittedHeading }}</h3>
-        <ul role="list">
+        <ul>
           @for (item of content.status.omitted; track item) {
             <li>{{ item }}</li>
           }
@@ -118,7 +118,7 @@
     <h2 id="start-heading">{{ content.start.heading }}</h2>
     <p class="lead">{{ content.start.lead }}</p>
 
-    <ol class="steps" role="list">
+    <ol class="steps">
       @for (step of content.start.steps; track step.title) {
         <li>
           <h3>{{ step.title }}</h3>

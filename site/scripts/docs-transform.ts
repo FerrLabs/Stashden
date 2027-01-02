@@ -115,7 +115,7 @@ function outsideFences(markdown: string, change: (prose: string) => string): str
 }
 
 function escapeAttribute(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 }
 
 function sized(src: string, options: RenderOptions): string {
